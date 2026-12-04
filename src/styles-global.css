@@ -134,6 +134,21 @@ section{ padding-block:calc(var(--gap) * .6); }
 .btn-tertiary{ font-family:var(--font-hand); font-weight:400; font-size:17px; color:var(--ink); text-decoration:underline wavy var(--pc); text-underline-offset:6px; padding:0 4px; }
 .btn .tag{ font-family:var(--font-body); font-size:11px; font-weight:700; border:1px solid currentColor; padding:0 4px; }
 
+/* 滑鼠移過：按鈕浮起＋套印錯位陰影；文字連結微浮起（Akira 2026-12-04 在預覽頁要求） */
+.btn,.play,.lift{ transition:transform .16s ease-out,box-shadow .16s ease-out,background-color .16s,color .16s; }
+.lift{ display:inline-block; }
+@media (hover:hover){
+  .btn-primary:hover,.btn-secondary:hover,.play:hover{ transform:translate(-2px,-2px); box-shadow:4px 4px 0 var(--pc); }
+  .btn-primary:hover{ box-shadow:4px 4px 0 var(--ink); }
+  .btn-tertiary:hover,.lift:hover{ transform:translateY(-2px); }
+  #contact .lift:hover{ text-shadow:2px 2px 0 color-mix(in srgb,var(--ink) 25%,transparent); }
+}
+.btn:active,.play:active,.lift:active{ transform:none; box-shadow:none; }
+@media (prefers-reduced-motion:reduce){
+  .btn,.play,.lift{ transition:none; }
+  .btn:hover,.play:hover,.lift:hover{ transform:none !important; }
+}
+
 .proof{ grid-column:1/-1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; list-style:none; margin:8px 0 0; padding:18px 0 0; border-top:var(--dash); }
 .proof b{ display:inline; font-family:var(--font-display); font-size:clamp(28px,4.4vw,52px); line-height:1.15; white-space:nowrap; background:linear-gradient(transparent 58%,var(--s) 58%); }
 .proof span{ display:block; font-size:14px; line-height:1.5; margin-top:8px; color:var(--ink-soft); }

@@ -228,9 +228,9 @@ const sidenote = String(hero.sidenote || '').trim();
             {a.em
               ? <div class="tape-actions">
                   <button type="button" class="play" data-embed={a.em.embed} data-h={a.em.height} data-title={`${a.em.platform}：${a.title}`} aria-label={`播放：${a.title}`}>▶ 播放</button>
-                  <a class="tape-link" href={a.em.href} target="_blank" rel="noopener noreferrer">在 {a.em.platform} 開啟 ↗</a>
+                  <a class="tape-link lift" href={a.em.href} target="_blank" rel="noopener noreferrer">在 {a.em.platform} 開啟 ↗</a>
                 </div>
-              : a.url && <div class="tape-actions"><a class="tape-link" href={a.url} target="_blank" rel="noopener noreferrer">開啟連結 ↗</a></div>}
+              : a.url && <div class="tape-actions"><a class="tape-link lift" href={a.url} target="_blank" rel="noopener noreferrer">開啟連結 ↗</a></div>}
             <div class="player" hidden></div>
           </article>
         ))}
@@ -252,7 +252,7 @@ const sidenote = String(hero.sidenote || '').trim();
           <p>{skills.ai.body}</p>
           <p class="note-inline">{skills.ai.note}</p>
           {skills.ai.works.map((w) => (
-            <p class="work-link"><a href={w.url} target="_blank" rel="noopener noreferrer">作品 ↗ {w.label}</a></p>
+            <p class="work-link"><a class="lift" href={w.url} target="_blank" rel="noopener noreferrer">作品 ↗ {w.label}</a></p>
           ))}
         </div>
         <div class="skill">
@@ -316,12 +316,12 @@ const sidenote = String(hero.sidenote || '').trim();
       <p class="contact-lede" set:html={displayHtml(contact.lede)}></p>
       <p class="contact-sub">{contact.sub}</p>
       <div class="contact-list">
-        <div class="contact-item"><span class="k">Email</span><span class="v"><a href={'mailto:' + contact.email}>{contact.email}</a></span></div>
-        <div class="contact-item"><span class="k">LinkedIn</span><span class="v"><a href={contact.linkedin} target="_blank" rel="noopener noreferrer">{contact.linkedinLabel} ↗</a></span></div>
+        <div class="contact-item"><span class="k">Email</span><span class="v"><a class="lift" href={'mailto:' + contact.email}>{contact.email}</a></span></div>
+        <div class="contact-item"><span class="k">LinkedIn</span><span class="v"><a class="lift" href={contact.linkedin} target="_blank" rel="noopener noreferrer">{contact.linkedinLabel} ↗</a></span></div>
         {contact.social && contact.social.length > 0 && (
           <div class="contact-item"><span class="k">社群</span><span class="v social-links">
             {contact.social.map((s) => (
-              <a href={s.url} target="_blank" rel="noopener noreferrer">
+              <a class="lift" href={s.url} target="_blank" rel="noopener noreferrer">
                 {s.label}{s.handle && <span class="handle">{s.handle}</span>} ↗
               </a>
             ))}
@@ -329,8 +329,8 @@ const sidenote = String(hero.sidenote || '').trim();
         )}
         <div class="contact-item"><span class="k">履歷</span><span class="v">
           {contact.resume
-            ? <a href={contact.resume} target="_blank" rel="noopener noreferrer">履歷下載</a>
-            : <><a href="#" id="resumeBtn2" aria-label="下載履歷（檔案待補）">履歷下載</a> <span class="note-inline" style="display:inline;">（PDF 待補）</span></>}
+            ? <a class="lift" href={contact.resume} target="_blank" rel="noopener noreferrer">履歷下載</a>
+            : <><a class="lift" href="#" id="resumeBtn2" aria-label="下載履歷（檔案待補）">履歷下載</a> <span class="note-inline" style="display:inline;">（PDF 待補）</span></>}
         </span></div>
       </div>
       <div class="focus-areas" aria-label="關注的機會方向">
