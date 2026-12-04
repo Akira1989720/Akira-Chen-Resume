@@ -226,7 +226,7 @@ const sidenote = String(hero.sidenote || '').trim();
           <p>{skills.ai.body}</p>
           <p class="note-inline">{skills.ai.note}</p>
           {skills.ai.works.map((w) => (
-            <p class="work-link"><a class="lift" href={w.url} target="_blank" rel="noopener noreferrer">作品 ↗ {w.label}</a></p>
+            <p class="work-link"><a class="lift" href={w.url} target="_blank" rel="noopener noreferrer">作品 {w.label}</a></p>
           ))}
         </div>
         <div class="skill reveal">
@@ -306,9 +306,9 @@ const sidenote = String(hero.sidenote || '').trim();
             {a.em
               ? <div class="tape-actions">
                   <button type="button" class="play" data-embed={a.em.embed} data-h={a.em.height} data-title={`${a.em.platform}：${a.title}`} aria-label={`播放：${a.title}`}>▶ 播放</button>
-                  <a class="tape-link lift" href={a.em.href} target="_blank" rel="noopener noreferrer">在 {a.em.platform} 開啟 ↗</a>
+                  <a class="tape-link lift" href={a.em.href} target="_blank" rel="noopener noreferrer">在 {a.em.platform} 開啟</a>
                 </div>
-              : a.url && <div class="tape-actions"><a class="tape-link lift" href={a.url} target="_blank" rel="noopener noreferrer">開啟連結 ↗</a></div>}
+              : a.url && <div class="tape-actions"><a class="tape-link lift" href={a.url} target="_blank" rel="noopener noreferrer">開啟連結</a></div>}
             <div class="player" hidden></div>
           </article>
         ))}
@@ -325,12 +325,12 @@ const sidenote = String(hero.sidenote || '').trim();
       <p class="contact-sub">{contact.sub}</p>
       <div class="contact-list">
         <div class="contact-item"><span class="k">Email</span><span class="v"><a class="lift" href={'mailto:' + contact.email}>{contact.email}</a></span></div>
-        <div class="contact-item"><span class="k">LinkedIn</span><span class="v"><a class="lift sns" href={contact.linkedin} target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS.linkedin} /></svg><span class="t">{contact.linkedinLabel}</span> ↗</a></span></div>
+        <div class="contact-item"><span class="k">LinkedIn</span><span class="v"><a class="lift sns" href={contact.linkedin} target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS.linkedin} /></svg><span class="t">{contact.linkedinLabel}</span></a></span></div>
         {contact.social && contact.social.length > 0 && (
           <div class="contact-item"><span class="k">社群</span><span class="v social-links">
             {contact.social.map((s) => (
               <a class="lift sns" href={s.url} target="_blank" rel="noopener noreferrer">
-                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[iconKey(s.label, s.url)]} /></svg><span class="t">{s.label}</span>{s.handle && <span class="handle">{s.handle}</span>} ↗
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[iconKey(s.label, s.url)]} /></svg><span class="t">{s.label}</span>{s.handle && <span class="handle">{s.handle}</span>}
               </a>
             ))}
           </span></div>
