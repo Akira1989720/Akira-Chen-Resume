@@ -90,7 +90,7 @@ collections:
             widget: "select"
             default: "廟埕"
             options: ["廟埕", "媽祖繞境", "藍染布", "海港", "稻田", "茶園", "古厝", "鐵道便當", "柿子季", "夜市", "鳳梨田", "延續現行"]
-            hint: "先選一組配色。下面三個色盤留空就用這組；填了某一格，就只換掉那一個顏色。字的黑白會自動判斷。"
+            hint: "先選一組配色。下面三個色盤留空就用這組；填了某一格，就只換掉那一個顏色。字的黑白會自動判斷。右側「即時預覽」會馬上顯示效果，也列出全部 12 組配色。"
           - { label: "主色（選填，覆蓋）", name: "primary", widget: "color", required: false, allowInput: true, hint: "用在照片網點、印章、路線圖、聯絡區色塊。" }
           - { label: "輔色（選填，覆蓋）", name: "secondary", widget: "color", required: false, allowInput: true, hint: "用在名字底色、貼紙、數字螢光筆。" }
           - { label: "紙色（選填，覆蓋）", name: "paper", widget: "color", required: false, allowInput: true, hint: "整頁底色，請選很淺的顏色；太深時會自動退回配色預設紙色。" }
@@ -143,6 +143,7 @@ collections:
               - { label: "專案名稱", name: "title", widget: "string" }
               - { label: "專案圖片（留空則顯示待補佔位）", name: "image", widget: "image", required: false }
               - { label: "影片連結（選填，貼 YouTube 網址；填了會優先顯示影片）", name: "video", widget: "string", required: false }
+              - { label: "影片封面（選填，上傳一張照片取代 YouTube 自動封面，建議 16:9、寬 1200px 以上）", name: "cover", widget: "image", required: false }
               - { label: "圖片替代文字 alt", name: "imageAlt", widget: "string" }
               - { label: "摘要", name: "summary", widget: "text" }
               - { label: "我的角色（詳）", name: "roleDetail", widget: "string" }

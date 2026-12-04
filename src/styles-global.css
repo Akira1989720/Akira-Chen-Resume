@@ -100,13 +100,19 @@ section{ padding-block:calc(var(--gap) * .6); }
 .phw{ position:relative; }
 .disc{
   position:absolute; top:8%; right:-34%; width:82%; aspect-ratio:1/1; border-radius:50%; z-index:0;
-  background:radial-gradient(circle,var(--g) 0 4%,var(--s) 4.5% 20%,var(--ink) 20.5% 22%,transparent 22.5%),
+  background:radial-gradient(circle,transparent 0 20%,var(--ink) 20.5% 22%,transparent 22.5%),
+             conic-gradient(rgba(255,255,255,.2) 0 14deg,transparent 14deg 120deg,rgba(255,255,255,.2) 120deg 134deg,transparent 134deg 240deg,rgba(255,255,255,.2) 240deg 254deg,transparent 254deg),
              repeating-radial-gradient(circle,#161514 0 2px,#2b2926 2px 3.4px);
 }
+/* 唱片標籤：半主色半輔色，轉動時才看得出在動 */
+.disc::after{ content:""; position:absolute; inset:30%; border-radius:50%; background:radial-gradient(circle,var(--g) 0 10%,transparent 11%),conic-gradient(var(--s) 0 25%,var(--p) 0 50%,var(--s) 0 75%,var(--p) 0); }
+/* 1B：打開網頁時從照片後轉著滑出，之後轉動（8 秒一圈）；唱片上三道反光與四格標籤讓轉動看得出來 */
+.js .disc{ animation:disc-in 1.1s cubic-bezier(.22,.61,.36,1) .2s both, disc-spin 8s linear 1.3s infinite; }
+@keyframes disc-in{ from{ transform:translateX(-40%) rotate(-220deg); } to{ transform:translateX(0) rotate(0deg); } }
+@keyframes disc-spin{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
 .hero-ph{ position:relative; z-index:1; isolation:isolate; margin:0; background:var(--p); }
-.hero-ph img{ display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; object-position:center 22%; filter:grayscale(1) contrast(1.15) brightness(1.25); mix-blend-mode:multiply; }
-.hero-ph::after{ content:""; position:absolute; inset:0; background:radial-gradient(circle,color-mix(in srgb,var(--g) 40%,transparent) 1px,transparent 1.4px) 0 0/5px 5px; pointer-events:none; }
-.seal{ position:absolute; right:-8px; bottom:-10px; z-index:2; background:var(--p); color:var(--onp); border:2px solid var(--g); font-family:var(--font-display); font-weight:900; font-size:16px; line-height:1.1; writing-mode:vertical-rl; padding:8px 6px; transform:rotate(4deg); }
+.hero-ph img{ display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; object-position:center 22%; }
+.seal{ position:absolute; right:-8px; bottom:-10px; z-index:3; background:var(--p); color:var(--onp); border:2px solid var(--g); font-family:var(--font-display); font-weight:900; font-size:16px; line-height:1.1; writing-mode:vertical-rl; padding:8px 6px; transform:rotate(4deg); }
 
 .tagline{ font-family:var(--font-display); font-weight:900; font-size:clamp(26px,3.4vw,40px); line-height:1.3; margin:0 0 12px; }
 .note{ font-family:var(--font-hand); font-size:17px; line-height:1.6; margin:0 0 14px; color:var(--ink-soft); }
@@ -162,6 +168,24 @@ section{ padding-block:calc(var(--gap) * .6); }
 @media (min-width:900px){ .proj{ grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); align-items:start; } .proj details{ grid-column:1/-1; } }
 .proj-media{ aspect-ratio:16/9; background:color-mix(in srgb,var(--g) 70%,#000 4%); overflow:hidden; }
 .proj-media img{ display:block; width:100%; height:100%; object-fit:cover; }
+
+/* ============================================================
+   網點照片（首屏＋精選專案）：平常是主色網點，滑鼠移上露出原圖。
+   顯露方式依進站時間隨機（main.js 設 html[data-reveal]）：
+   fade 整片淡出／wipe 由下往上顯影／spot 探照燈
+   ============================================================ */
+.duo{ position:relative; isolation:isolate; background:var(--p); }
+.duo .base{ filter:grayscale(1) contrast(1.15) brightness(1.25); mix-blend-mode:multiply; }
+.duo::after{ content:""; position:absolute; inset:0; background:radial-gradient(circle,color-mix(in srgb,var(--g) 40%,transparent) 1px,transparent 1.4px) 0 0/5px 5px; pointer-events:none; }
+.duo .orig{ position:absolute; inset:0; z-index:2; width:100%; height:100%; object-fit:cover; opacity:0; pointer-events:none; }
+.hero-ph.duo .orig{ object-position:center 22%; }
+.yt-facade .yt-play{ z-index:4; }
+[data-reveal="fade"] .duo .orig{ transition:opacity .5s ease; }
+[data-reveal="fade"] .duo.on .orig{ opacity:1; }
+[data-reveal="wipe"] .duo .orig{ opacity:1; clip-path:inset(100% 0 0 0); transition:clip-path .7s cubic-bezier(.65,0,.35,1); }
+[data-reveal="wipe"] .duo.on .orig{ clip-path:inset(0 0 0 0); }
+[data-reveal="spot"] .duo .orig{ opacity:1; -webkit-mask:radial-gradient(circle var(--r,0px) at var(--x,50%) var(--y,50%),#000 97%,transparent 100%); mask:radial-gradient(circle var(--r,0px) at var(--x,50%) var(--y,50%),#000 97%,transparent 100%); }
+@media (prefers-reduced-motion:reduce){ .duo .orig{ transition:none !important; } }
 .proj-media.ph{ display:grid; place-items:center; }
 .ph-label{ font-size:13px; color:var(--ink-soft); text-align:center; }
 .ph-label b{ display:block; }
@@ -261,7 +285,14 @@ details[open] .chev{ transform:rotate(90deg); }
 .skills{ display:grid; gap:16px; }
 @media (min-width:720px){ .skills{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
 .skill{ background:var(--card); border:1.5px solid var(--ink); padding:16px 18px; }
-.skill h3{ display:inline; font-size:18px; background:linear-gradient(transparent 58%,var(--s) 58%); }
+.skill h3{ display:inline; font-size:18px; background:linear-gradient(var(--s),var(--s)) 0 100%/100% 42% no-repeat; }
+/* 3A：滑鼠移上，螢光筆從左畫到右＋卡片浮起露出錯位色塊（觸控裝置維持常駐螢光筆） */
+@media (hover:hover){
+  .skill h3{ background-size:0% 42%; transition:background-size .45s cubic-bezier(.22,.61,.36,1); }
+  .skill:hover h3{ background-size:100% 42%; }
+  .js .skill.in{ transition:transform .18s ease-out,box-shadow .18s ease-out; }
+  .skill:hover,.js .skill.in:hover{ transform:translate(-2px,-2px); box-shadow:4px 4px 0 var(--pc); }
+}
 .skill p{ margin:8px 0 0; }
 .note-inline{ font-size:13.5px; color:var(--ink-soft); }
 .work-link{ font-size:15px; }
@@ -292,6 +323,32 @@ details[open] .chev{ transform:rotate(90deg); }
 #contact .sec,#contact a{ color:var(--onp); }
 #contact a{ text-decoration-color:currentColor; }
 .contact-lede{ font-family:var(--font-display); font-weight:900; font-size:clamp(28px,4vw,44px); line-height:1.25; margin:0 0 14px; }
+/* Call me maybe：進畫面時一個字一個字蓋上，接著像電話響一樣抖動，之後每 6 秒再響一次；Email 跟著畫上螢光筆 */
+.contact-lede .w{ display:inline-block; }
+.js .callme .w{ opacity:0; transform:translateY(-14px) rotate(-6deg) scale(1.3); }
+.js .callme.in .w{ animation:word-in .3s cubic-bezier(.3,1.5,.5,1) forwards; animation-delay:calc(var(--i) * .14s); }
+.js .callme{ display:inline-block; transform-origin:30% 80%; }
+.js .callme.ring{ animation:ring 6s ease-in-out infinite; }
+@keyframes word-in{ to{ opacity:1; transform:none; } }
+@keyframes ring{ 0%,8%,100%{ transform:none; } 1%,3%,5%{ transform:rotate(-3deg); } 2%,4%,6%{ transform:rotate(3deg); } }
+#contact .contact-item:first-child a{ text-decoration:none; background:linear-gradient(var(--s),var(--s)) 0 100%/100% 5px no-repeat; padding-bottom:4px; transition:background-size .6s cubic-bezier(.22,.61,.36,1); }
+.js #contact .contact-item:first-child a{ background-size:0% 5px; }
+.js #contact.lit .contact-item:first-child a{ background-size:100% 5px; }
+/* 關注方向標籤：Call me maybe 落定後依序彈出；之後每次「電話響」時跟著由左到右跳一下；滑鼠移上浮起 */
+#contact .focus-areas .chip{ transition:translate .16s ease-out,box-shadow .16s ease-out; }
+#contact .focus-areas .chip:hover{ translate:-2px -2px; box-shadow:3px 3px 0 var(--ink); }
+.js #contact .focus-areas .chip{ opacity:0; transform:translateY(12px) scale(.85); }
+.js #contact.lit .focus-areas .chip{ animation:chip-in .3s cubic-bezier(.3,1.5,.5,1) calc(.15s + var(--i) * .09s) forwards; }
+.js #contact.lit .callme.ring ~ .focus-areas .chip{ animation:chip-in .3s cubic-bezier(.3,1.5,.5,1) calc(.15s + var(--i) * .09s) forwards, chip-hop 6s ease-in-out calc(.5s + var(--i) * .09s) infinite; }
+@keyframes chip-in{ to{ opacity:1; transform:none; } }
+@keyframes chip-hop{ 0%,6%,100%{ transform:none; } 3%{ transform:translateY(-7px); background:var(--g); } }
+@media (prefers-reduced-motion:reduce){
+  .js #contact .focus-areas .chip{ opacity:1; transform:none; animation:none !important; }
+  .js .callme .w{ opacity:1; transform:none; animation:none !important; }
+  .js .callme.ring{ animation:none; }
+  .js .disc{ animation:none; }
+  .js #contact .contact-item:first-child a{ background-size:100% 5px; transition:none; }
+}
 .contact-sub{ max-width:40em; margin:0 0 24px; white-space:pre-line; }
 .contact-list{ display:grid; gap:10px; margin-bottom:22px; }
 .contact-item{ display:flex; gap:16px; flex-wrap:wrap; }
@@ -311,7 +368,8 @@ footer{ background:var(--ink); color:var(--g); }
 /* ============================================================
    Reveal 動畫（沿用：只在 <html class="js"> 時隱藏起始）
    ============================================================ */
-.js .reveal{ opacity:0; transform:translateY(16px); transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1); }
+/* 4C 貼上紙面：微歪著落下再貼平，0.25 秒；同一批依序出現（main.js 設延遲），有陸續集結的感覺 */
+.js .reveal{ opacity:0; transform:translateY(-10px) rotate(-1.5deg) scale(1.03); transition:opacity .25s ease-out,transform .25s cubic-bezier(.3,1.4,.5,1); }
 .js .reveal.in{ opacity:1; transform:none; }
 @media (scripting:none){ .js .reveal{ opacity:1; transform:none; transition:none; } }
 @media (prefers-reduced-motion:reduce){ .js .reveal{ opacity:1; transform:none; transition:none; } }

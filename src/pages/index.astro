@@ -54,8 +54,9 @@ const sidenote = String(hero.sidenote || '').trim();
         <h1 class="vname"><span class="vname-zh">{heroName}</span><span class="vname-en" lang="en">{brandEn}</span></h1>
         <div class="phw">
           <span class="disc" aria-hidden="true"></span>
-          <figure class="hero-ph">
-            <img src={hero.portrait} width="412" height="515" alt={hero.portraitAlt} loading="eager" decoding="async" />
+          <figure class="hero-ph duo">
+            <img class="base" src={hero.portrait} width="412" height="515" alt={hero.portraitAlt} loading="eager" decoding="async" />
+            <img class="orig" src={hero.portrait} width="412" height="515" alt="" aria-hidden="true" loading="eager" decoding="async" />
             <span class="seal" aria-hidden="true">{brandZh}</span>
           </figure>
         </div>
@@ -96,15 +97,16 @@ const sidenote = String(hero.sidenote || '').trim();
   <!-- SELECTED PROJECTS -->
   <section id="projects">
     <div class="wrap">
-      <h2 class="sec">精選專案</h2>
+      <h2 class="sec reveal">精選專案</h2>
       {projects.map((p, i) => {
         const vid = youtubeId(p.video || (String(p.image || '').includes('youtu') ? p.image : ''));
         return (
         <article class="proj reveal">
           <span class="stamp" aria-hidden="true">{p.period}</span>
           {vid
-            ? <div class="proj-media yt-facade" data-yt={vid} data-title={p.imageAlt || p.title}>
-                <img src={`https://i.ytimg.com/vi/${vid}/hqdefault.jpg`} width="1600" height="900" loading="lazy" decoding="async" alt={p.imageAlt || p.title} />
+            ? <div class="proj-media yt-facade duo" data-yt={vid} data-title={p.imageAlt || p.title}>
+                <img class="base" src={p.cover || `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`} width="1600" height="900" loading="lazy" decoding="async" alt={p.imageAlt || p.title} />
+                <img class="orig" src={p.cover || `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`} width="1600" height="900" loading="lazy" decoding="async" alt="" aria-hidden="true" />
                 <button type="button" class="yt-play" aria-label={`播放影片：${p.title}`}>
                   <svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true" focusable="false">
                     <path class="yt-play-bg" d="M66.5 7.7c-.8-2.9-2.5-5.2-5.4-6C55.8.2 34 .2 34 .2s-21.8 0-27.1 1.5c-2.9.8-4.6 3.1-5.4 6C0 13 0 24 0 24s0 11 1.5 16.3c.8 2.9 2.5 5.2 5.4 6C12.2 47.8 34 47.8 34 47.8s21.8 0 27.1-1.5c2.9-.8 4.6-3.1 5.4-6C68 35 68 24 68 24s0-11-1.5-16.3z"/>
@@ -113,7 +115,7 @@ const sidenote = String(hero.sidenote || '').trim();
                 </button>
               </div>
             : p.image
-            ? <figure class="proj-media" style="margin:0;"><img src={p.image} width="1600" height="900" loading="lazy" decoding="async" alt={p.imageAlt} style="display:block;width:100%;height:100%;object-fit:cover;" /></figure>
+            ? <figure class="proj-media duo" style="margin:0;"><img class="base" src={p.image} width="1600" height="900" loading="lazy" decoding="async" alt={p.imageAlt} /><img class="orig" src={p.image} width="1600" height="900" loading="lazy" decoding="async" alt="" aria-hidden="true" /></figure>
             : <div class="proj-media ph" role="img" aria-label={p.imageAlt + '（圖片待補）'}><span class="ph-label"><b>圖片待補</b>建議 16:9・原創現場照</span></div>}
           <div class="proj-body">
             <p class="proj-meta">
@@ -158,10 +160,10 @@ const sidenote = String(hero.sidenote || '').trim();
   <!-- CAPABILITIES -->
   <section id="capabilities">
     <div class="wrap">
-      <h2 class="sec">我能解決的問題</h2>
+      <h2 class="sec reveal">我能解決的問題</h2>
       <div class="caps">
         {capabilities.map((c) => (
-          <article class="cap">
+          <article class="cap reveal">
             <div class="cap-num" aria-hidden="true">{c.num}</div>
             <h3 set:html={displayHtml(c.title)}></h3>
             <div class="cap-body" set:html={richText(c.body)}></div>
@@ -174,10 +176,10 @@ const sidenote = String(hero.sidenote || '').trim();
   <!-- CAREER：路線圖 -->
   <section id="experience">
     <div class="wrap">
-      <h2 class="sec">工作經歷</h2>
+      <h2 class="sec reveal">工作經歷</h2>
       <ol class="route">
         {experience.map((e) => (
-          <li class="stop">
+          <li class="stop reveal">
             <span class="dot" aria-hidden="true"></span>
             <div>
               <p class="stop-yr">{e.year}</p>
@@ -201,7 +203,7 @@ const sidenote = String(hero.sidenote || '').trim();
         </p>
       </aside>
       <div class="prose">
-        <h2 class="sec">關於</h2>
+        <h2 class="sec reveal">關於</h2>
         <div class="lede" set:html={richText(about.lede)}></div>
         <div class="prose-body" set:html={richText(hero.lede)}></div>
         <div class="prose-body" set:html={richText(about.para2)}></div>
@@ -213,11 +215,11 @@ const sidenote = String(hero.sidenote || '').trim();
   <!-- 最近在聽：點「播放」才載入官方播放器 -->
   <section id="listening">
     <div class="wrap">
-      <h2 class="sec">{music.heading || '最近在聽'}</h2>
+      <h2 class="sec reveal">{music.heading || '最近在聽'}</h2>
       {music.lede && <p class="listen-lede">{music.lede}</p>}
       <div class="shelf">
         {albums.map((a) => (
-          <article class="tape">
+          <article class="tape reveal">
             <div class="cas" aria-hidden="true">
               <div class="lab"><p>{a.title}</p>{a.artist && <small>{a.artist}</small>}</div>
               <div class="win"><i></i><i></i></div>
@@ -242,12 +244,12 @@ const sidenote = String(hero.sidenote || '').trim();
   <!-- SKILLS -->
   <section id="skills">
     <div class="wrap">
-      <h2 class="sec">技能與工具</h2>
+      <h2 class="sec reveal">技能與工具</h2>
       <div class="skills">
         {skills.groups.map((g) => (
-          <div class="skill"><h3>{g.heading}</h3><p>{g.body}</p></div>
+          <div class="skill reveal"><h3>{g.heading}</h3><p>{g.body}</p></div>
         ))}
-        <div class="skill">
+        <div class="skill reveal">
           <h3>{skills.ai.heading}</h3>
           <p>{skills.ai.body}</p>
           <p class="note-inline">{skills.ai.note}</p>
@@ -255,11 +257,11 @@ const sidenote = String(hero.sidenote || '').trim();
             <p class="work-link"><a class="lift" href={w.url} target="_blank" rel="noopener noreferrer">作品 ↗ {w.label}</a></p>
           ))}
         </div>
-        <div class="skill">
+        <div class="skill reveal">
           <h3>常用軟體</h3>
           <div class="chiprow">{skills.software.map((s) => <span class="chip">{s}</span>)}</div>
         </div>
-        <div class="skill">
+        <div class="skill reveal">
           <h3>語言能力</h3>
           <div class="chiprow">{skills.languages.map((s) => <span class="chip">{s}</span>)}</div>
         </div>
@@ -270,10 +272,10 @@ const sidenote = String(hero.sidenote || '').trim();
   <!-- MORE EXPERIENCE -->
   <section id="more">
     <div class="wrap">
-      <h2 class="sec">更多經歷</h2>
+      <h2 class="sec reveal">更多經歷</h2>
       <div class="more-grid">
         {more.map((m) => (
-          <article class="mx">
+          <article class="mx reveal">
             <span class="stamp">{m.year}</span>
             <div class="mx-body">
               <div class="mx-text">
@@ -296,9 +298,9 @@ const sidenote = String(hero.sidenote || '').trim();
   <!-- EDUCATION -->
   <section id="education">
     <div class="wrap">
-      <h2 class="sec">教育與培訓</h2>
+      <h2 class="sec reveal">教育與培訓</h2>
       {education.map((ed) => (
-        <div class="edu-row">
+        <div class="edu-row reveal">
           <div class="yr">{ed.year}</div>
           <div>
             <h3 class="t" set:html={displayHtml(ed.title)}></h3>
@@ -312,8 +314,8 @@ const sidenote = String(hero.sidenote || '').trim();
   <!-- CONTACT：全站唯一的主色大色塊 -->
   <section id="contact">
     <div class="wrap">
-      <h2 class="sec">聯絡</h2>
-      <p class="contact-lede" set:html={displayHtml(contact.lede)}></p>
+      <h2 class="sec reveal">聯絡</h2>
+      <p class="contact-lede" id="callme" set:html={displayHtml(contact.lede)}></p>
       <p class="contact-sub">{contact.sub}</p>
       <div class="contact-list">
         <div class="contact-item"><span class="k">Email</span><span class="v"><a class="lift" href={'mailto:' + contact.email}>{contact.email}</a></span></div>
@@ -334,7 +336,7 @@ const sidenote = String(hero.sidenote || '').trim();
         </span></div>
       </div>
       <div class="focus-areas" aria-label="關注的機會方向">
-        {contact.focus.map((f) => <span class="chip">{f}</span>)}
+        {contact.focus.map((f, i) => <span class="chip" style={`--i:${i}`}>{f}</span>)}
       </div>
     </div>
   </section>

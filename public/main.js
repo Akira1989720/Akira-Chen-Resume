@@ -49,10 +49,16 @@ runSafely("reveal", function () {
 
   var ro = new IntersectionObserver(
     function (entries) {
+      // 同一批進畫面的元素依序出現（每個間隔 70ms，最多 0.5 秒），有陸續集結的感覺
+      var k = 0;
       entries.forEach(function (en) {
         if (en.isIntersecting) {
-          en.target.classList.add("in");
-          ro.unobserve(en.target);
+          var el = en.target;
+          el.style.transitionDelay = Math.min(k * 0.07, 0.5) + "s";
+          k++;
+          el.classList.add("in");
+          ro.unobserve(el);
+          window.setTimeout(function () { el.style.transitionDelay = ""; }, 900);
         }
       });
     },
@@ -251,4 +257,89 @@ runSafely("nav-compact", function () {
     { passive: true }
   );
   update();
+});
+
+/* ------------------------------------------------------------
+   網點照片：滑鼠移上（觸控裝置點一下）露出原圖。
+   顯露方式由 Base.astro 依進站時間隨機設在 html[data-reveal]。
+   ------------------------------------------------------------ */
+runSafely("duo-photo", function () {
+  var duos = document.querySelectorAll(".duo");
+  if (!duos.length) return;
+  var canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+  var isSpot = document.documentElement.dataset.reveal === "spot";
+  Array.prototype.forEach.call(duos, function (el) {
+    if (canHover) {
+      el.addEventListener("mouseenter", function () { el.classList.add("on"); if (isSpot) el.style.setProperty("--r", "90px"); });
+      el.addEventListener("mouseleave", function () { el.classList.remove("on"); el.style.setProperty("--r", "0px"); });
+      if (isSpot) {
+        el.addEventListener("mousemove", function (e) {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty("--x", (e.clientX - r.left) + "px");
+          el.style.setProperty("--y", (e.clientY - r.top) + "px");
+        });
+      }
+    } else if (!el.classList.contains("yt-facade")) {
+      // 觸控：點一下切換全彩（影片封面點了是播放，不切換）
+      el.addEventListener("click", function () {
+        var on = el.classList.toggle("on");
+        if (isSpot) el.style.setProperty("--r", on ? "2000px" : "0px");
+      });
+    }
+  });
+});
+
+/* ------------------------------------------------------------
+   聯絡區 Call me maybe：進畫面時逐字蓋上 → 像電話響一樣抖動
+   （每 6 秒一次，離開畫面就停）→ Email 畫上底線
+   ------------------------------------------------------------ */
+runSafely("call-me", function () {
+  var lede = document.getElementById("callme");
+  var sec = document.getElementById("contact");
+  if (!lede || !sec) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) { sec.classList.add("lit"); return; }
+
+  // 依空白切字（中文沒有空白時整句當一個字）
+  var i = 0;
+  var walker = document.createTreeWalker(lede, NodeFilter.SHOW_TEXT, null);
+  var nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(function (t) {
+    var frag = document.createDocumentFragment();
+    t.nodeValue.split(/(\s+)/).forEach(function (part) {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+      var w = document.createElement("span");
+      w.className = "w";
+      w.style.setProperty("--i", i++);
+      w.textContent = part;
+      frag.appendChild(w);
+    });
+    t.parentNode.replaceChild(frag, t);
+  });
+  lede.classList.add("callme");
+
+  var landed = false;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        if (!landed) {
+          landed = true;
+          lede.classList.add("in");
+          window.setTimeout(function () {
+            sec.classList.add("lit");
+            lede.classList.add("ring");
+          }, i * 140 + 200);
+        } else {
+          lede.classList.add("ring");
+        }
+      } else if (landed) {
+        lede.classList.remove("ring");
+      }
+    });
+  }, { threshold: 0.25 });
+  // 觀察整個聯絡區（不只標題），從任何位置捲進來都會觸發，標籤不會卡在隱藏狀態
+  io.observe(sec);
+  window.addEventListener("beforeprint", function () { lede.classList.add("in"); sec.classList.add("lit"); });
 });

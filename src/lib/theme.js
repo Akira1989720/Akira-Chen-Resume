@@ -59,5 +59,6 @@ export function resolveTheme(t = {}) {
 
 export function themeCss(t) {
   const r = resolveTheme(t);
-  return `:root{--p:${r.p};--s:${r.s};--g:${r.g};--card:${r.card};--onp:${r.onp};--ons:${r.ons};--pc:${r.pc}}`;
+  // 用 html:root 提高權重：Astro 把全站 CSS 排在這段之後，只寫 :root 會被預設色蓋掉
+  return `html:root{--p:${r.p};--s:${r.s};--g:${r.g};--card:${r.card};--onp:${r.onp};--ons:${r.ons};--pc:${r.pc}}`;
 }
