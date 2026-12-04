@@ -1,5 +1,21 @@
 {
-  "heading": "最近在聽",
-  "lede": "",
-  "items": []
+  "heading": "Now Listening",
+  "lede": "一直相信所有被錄下的聲音，都是時間的痕跡",
+  "items": [
+    {
+      "url": "https://music.youtube.com/playlist?list=OLAK5uy_mZ7icpUir1knB_mb6kN29cuivilgCWr8Q&si=EJ1Et-dP6P_aGvUL&drli=1",
+      "artist": "Fujii Kaze",
+      "title": "Prema"
+    },
+    {
+      "artist": "HYUKOH",
+      "title": "33",
+      "url": "https://music.youtube.com/playlist?list=OLAK5uy_nHpprKbP8OL3e4V_8YBjuVLw-hQCg01-c&si=AXuzoSbkQDTYUqaC&drli=1"
+    },
+    {
+      "url": "https://music.youtube.com/playlist?list=OLAK5uy_kwnd4intVzTvDc61nPpoQQ2A28I4TfamA&si=O3pHttP5rQIAlM-M&drli=1",
+      "artist": "OMA and Shing02",
+      "title": "Luv(Sic) Hexalogy [Live at Liquidroom]"
+    }
+  ]
 }
