@@ -38,16 +38,19 @@
   },
   "software": [
     "Canva",
+    "Google Drive Tools",
+    "Surveycake",
+    "MS PowerPoint",
+    "MS Word",
+    "MS Excel",
     "Adobe Photoshop",
     "Adobe Lightroom",
-    "PowerPoint",
-    "Word",
-    "Excel",
     "Airtable",
-    "Google Drive",
     "Zoom",
     "Google Meet",
-    "Microsoft Teams"
+    "Microsoft Teams",
+    "LINE Business",
+    "Notion"
   ],
   "languages": [
     "中文（母語）",
