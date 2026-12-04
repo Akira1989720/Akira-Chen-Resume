@@ -160,7 +160,7 @@ runSafely("scrollspy", function () {
     { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
   );
 
-  ["projects", "capabilities", "experience", "about", "listening", "skills", "more", "education", "contact"]
+  ["projects", "capabilities", "experience", "about", "skills", "more", "education", "listening", "contact"]
     .forEach(function (id) {
       var el = document.getElementById(id);
       if (el) spy.observe(el);
