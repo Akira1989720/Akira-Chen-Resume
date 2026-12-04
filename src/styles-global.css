@@ -267,7 +267,7 @@ details[open] .chev{ transform:rotate(90deg); }
   .shelf{ grid-auto-flow:column; grid-auto-columns:80%; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; }
   .tape{ scroll-snap-align:start; }
 }
-.tape{ background:var(--card); border:2px solid var(--ink); padding:14px; display:grid; grid-row:span 4; grid-template-rows:subgrid; row-gap:10px; align-content:start; }
+.tape{ background:var(--card); border:2px solid var(--ink); padding:14px; display:grid; grid-row:span 4; grid-template-rows:subgrid; grid-template-columns:minmax(0,1fr); min-width:0; row-gap:10px; align-content:start; }
 .tape-actions{ align-self:start; }
 @supports not (grid-template-rows:subgrid){
   .tape{ display:flex; flex-direction:column; gap:10px; }
