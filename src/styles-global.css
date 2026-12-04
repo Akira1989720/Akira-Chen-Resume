@@ -15,7 +15,7 @@
      ============================================================ */
 :root{
   --p:#C8371D; --s:#E9B949; --g:#F3EEE2; --card:#F8F6EF;
-  --onp:#FFFFFF; --ons:#161514; --pc:#C8371D;
+  --onp:#FFFFFF; --ons:#161514; --pc:#C8371D; --duo:var(--p);
 
   --ink:#161514;        /* 正文 */
   --ink-soft:#4A4742;   /* 次要文字：對所有預設紙色 > 7:1 */
@@ -110,7 +110,7 @@ section{ padding-block:calc(var(--gap) * .6); }
 .js .disc{ animation:disc-in 1.1s cubic-bezier(.22,.61,.36,1) .2s both, disc-spin 8s linear 1.3s infinite; }
 @keyframes disc-in{ from{ transform:translateX(-40%) rotate(-220deg); } to{ transform:translateX(0) rotate(0deg); } }
 @keyframes disc-spin{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
-.hero-ph{ position:relative; z-index:1; isolation:isolate; margin:0; background:var(--p); }
+.hero-ph{ position:relative; z-index:1; isolation:isolate; margin:0; background:var(--duo,var(--p)); }
 .hero-ph img{ display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; object-position:center 22%; }
 .seal{ position:absolute; right:-8px; bottom:-10px; z-index:3; background:var(--p); color:var(--onp); border:2px solid var(--g); font-family:var(--font-display); font-weight:900; font-size:16px; line-height:1.1; writing-mode:vertical-rl; padding:8px 6px; transform:rotate(4deg); }
 
@@ -174,7 +174,7 @@ section{ padding-block:calc(var(--gap) * .6); }
    顯露方式依進站時間隨機（main.js 設 html[data-reveal]）：
    fade 整片淡出／wipe 由下往上顯影／spot 探照燈
    ============================================================ */
-.duo{ position:relative; isolation:isolate; background:var(--p); }
+.duo{ position:relative; isolation:isolate; background:var(--duo,var(--p)); }
 .duo .base{ filter:grayscale(1) contrast(1.15) brightness(1.25); mix-blend-mode:multiply; }
 .duo::after{ content:""; position:absolute; inset:0; background:radial-gradient(circle,color-mix(in srgb,var(--g) 40%,transparent) 1px,transparent 1.4px) 0 0/5px 5px; pointer-events:none; }
 .duo .orig{ position:absolute; inset:0; z-index:2; width:100%; height:100%; object-fit:cover; opacity:0; pointer-events:none; }

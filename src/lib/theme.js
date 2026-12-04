@@ -54,11 +54,13 @@ export function resolveTheme(t = {}) {
   /* 紙色太深會讓墨色內文讀不清：低於 7:1 時退回預設紙色 */
   if (contrast(INK, g) < 7) g = base.paper;
   const pc = contrast(p, g) >= 3 ? p : INK;
-  return { p, s, g, card: mixWhite(g), onp: onColor(p), ons: onColor(s), pc };
+  /* 網點照片的底色：主色太深（接近黑）時照片會整片變黑看不到臉，改用輔色 */
+  const duo = lum(p) < 0.04 ? s : p;
+  return { p, s, g, card: mixWhite(g), onp: onColor(p), ons: onColor(s), pc, duo };
 }
 
 export function themeCss(t) {
   const r = resolveTheme(t);
   // 用 html:root 提高權重：Astro 把全站 CSS 排在這段之後，只寫 :root 會被預設色蓋掉
-  return `html:root{--p:${r.p};--s:${r.s};--g:${r.g};--card:${r.card};--onp:${r.onp};--ons:${r.ons};--pc:${r.pc}}`;
+  return `html:root{--p:${r.p};--s:${r.s};--g:${r.g};--card:${r.card};--onp:${r.onp};--ons:${r.ons};--pc:${r.pc};--duo:${r.duo}}`;
 }
