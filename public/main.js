@@ -229,6 +229,7 @@ runSafely("music-facade", function () {
       box.hidden = !open;
       btn.textContent = open ? "■ 收起" : "▶ 播放";
       btn.setAttribute("aria-expanded", open ? "true" : "false");
+      tape.classList.toggle("playing", open); // 播放中捲軸持續轉動
       if (open) box.querySelector("iframe").focus();
     });
   });
