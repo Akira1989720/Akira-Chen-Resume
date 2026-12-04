@@ -27,5 +27,25 @@
       "url": "https://www.threads.com/@akira1989720",
       "handle": "@akira1989720"
     }
-  ]
+  ],
+  "jobCard": {
+    "cities": [
+      "台北市",
+      "新北市",
+      "台中市",
+      "嘉義市",
+      "嘉義縣",
+      "台南市",
+      "高雄市",
+      "台東縣"
+    ],
+    "relocate": true,
+    "overseas": true,
+    "overseasNote": "",
+    "workTypes": [
+      "遠端",
+      "混合"
+    ],
+    "showInHero": true
+  }
 }

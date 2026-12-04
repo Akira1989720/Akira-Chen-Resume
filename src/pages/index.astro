@@ -16,6 +16,7 @@ import educationData from '../data/education.json';
 const education = educationData.items;
 import contact from '../data/contact.json';
 import { ICONS, iconKey } from '../lib/social-icons.js';
+import { VIEWBOX, ORDER, PATHS, CENTS, LABEL_OFFSET, shortName } from '../lib/taiwan-map.js';
 import music from '../data/music.json';
 const { hero, about, footer, brandZh, brandEn } = site;
 
@@ -25,6 +26,15 @@ const heroName = (hero.name || '').trim() || brandZh;
 const posTags = String(hero.positionZh || '').split(/[・·]/).map((s) => s.trim()).filter(Boolean);
 /* 現職：自動取工作經歷第一筆（年份含「迄今／至今／現在」才顯示） */
 const current = experience[0] && /迄今|至今|現在|present/i.test(experience[0].year || '') ? experience[0] : null;
+/* 求職卡（後台「聯絡 → 求職卡」）：縣市一律由北到南排列；首屏「期待」一行由此自動組成 */
+const job = contact.jobCard || null;
+const jobCities = job ? ORDER.filter((n) => (job.cities || []).includes(n)) : [];
+const WORK_TYPES = ['遠端', '混合', '現場'];
+const jobTypes = job ? WORK_TYPES.filter((t) => (job.workTypes || []).includes(t)) : [];
+const jobExtra = job ? [job.relocate && '可搬遷', job.overseas && ('海外' + (job.overseasNote ? `（${job.overseasNote}）` : ''))].filter(Boolean) : [];
+const heroWant = job && job.showInHero && (jobCities.length || jobExtra.length || jobTypes.length)
+  ? [jobCities.map(shortName).join('・'), jobExtra.join('・'), jobTypes.join('・')].filter(Boolean)
+  : null;
 const proof = (hero.proof || []).filter((x) => x && x.value);
 const learning = hero.learning && hero.learning.text ? hero.learning : null;
 /* 最近在聽：沒有填任何專輯時整區不顯示 */
@@ -70,6 +80,7 @@ const sidenote = String(hero.sidenote || '').trim();
         )}
         {hero.positionEn && <p class="posen">{hero.positionEn}</p>}
         {current && <p class="now"><b>現職</b>{current.org}（{current.year}）</p>}
+        {heroWant && <p class="now want"><b>期待</b>{heroWant.map((part, i) => <>{i > 0 && <span class="sep">｜</span>}{part}</>)}</p>}
         {hero.intro && <p class="intro">{hero.intro}</p>}
         {learning && (
           <div class="learn">
@@ -323,6 +334,44 @@ const sidenote = String(hero.sidenote || '').trim();
       <h2 class="sec reveal">聯絡</h2>
       <p class="contact-lede" id="callme" set:html={displayHtml(contact.lede)}></p>
       <p class="contact-sub">{contact.sub}</p>
+      {job && (
+        <div class="jobcard reveal">
+          <div class="jc-map">
+            <svg viewBox={VIEWBOX} role="img" aria-label={`台灣地圖，標示可工作地點：${jobCities.join('、') || '未選'}`}>
+              {ORDER.map((n) => <path class={jobCities.includes(n) ? 'cty on' : 'cty'} d={PATHS[n]} />)}
+              {jobCities.map((n, i) => {
+                const [x, y] = CENTS[n];
+                const o = LABEL_OFFSET[n] || (x < 230 ? [-14, 6, 'end'] : [14, 6, 'start']);
+                return (
+                  <g class="pin" style={`--i:${i}`}>
+                    <circle cx={x} cy={y} r="9" />
+                    <text x={x + o[0]} y={y + o[1]} text-anchor={o[2]}>{shortName(n)}</text>
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+          <div class="jc-form">
+            <div>
+              <h3>可工作地點</h3>
+              <ul class="jc-cities">{jobCities.map((n) => <li>{shortName(n)}</li>)}</ul>
+            </div>
+            <div>
+              <h3>其他</h3>
+              <ul class="jc-boxes">
+                <li class={job.relocate ? 'on' : ''}><i aria-hidden="true"></i>可配合搬遷<span class="sr-only">{job.relocate ? '（是）' : '（否）'}</span></li>
+                <li class={job.overseas ? 'on' : ''}><i aria-hidden="true"></i>海外{job.overseasNote && <small>{job.overseasNote}</small>}<span class="sr-only">{job.overseas ? '（是）' : '（否）'}</span></li>
+              </ul>
+            </div>
+            <div>
+              <h3>期待的工作類型</h3>
+              <ul class="jc-boxes">
+                {WORK_TYPES.map((t) => <li class={jobTypes.includes(t) ? 'on' : ''}><i aria-hidden="true"></i>{t}<span class="sr-only">{jobTypes.includes(t) ? '（是）' : '（否）'}</span></li>)}
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
       <div class="contact-list">
         <div class="contact-item"><span class="k">Email</span><span class="v"><a class="lift" href={'mailto:' + contact.email}>{contact.email}</a></span></div>
         <div class="contact-item"><span class="k">LinkedIn</span><span class="v"><a class="lift sns" href={contact.linkedin} target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS.linkedin} /></svg><span class="t">{contact.linkedinLabel}</span></a></span></div>

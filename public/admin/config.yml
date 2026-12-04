@@ -238,6 +238,18 @@ collections:
               - { label: "平台名稱（例：Instagram、Threads、Facebook）", name: "label", widget: "string", hint: "寫 Instagram、Threads、Facebook、YouTube、X 會自動配上官方圖示，其他平台顯示通用連結圖示" }
               - { label: "網址（含 https://）", name: "url", widget: "string" }
               - { label: "顯示帳號或說明（選填，例：@akira1989720）", name: "handle", widget: "string", required: false }
+          # 求職卡：聯絡區「Open to work now!」下方的地圖卡，首屏「期待」一行也由這裡自動產生
+          - label: "求職卡（可工作地點／其他／工作類型）"
+            name: "jobCard"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "可工作地點（可複選，地圖自動標示；畫面一律由北到南排列）", name: "cities", widget: "select", multiple: true, options: ["基隆市", "台北市", "新北市", "桃園市", "新竹市", "新竹縣", "宜蘭縣", "苗栗縣", "台中市", "彰化縣", "南投縣", "花蓮縣", "雲林縣", "嘉義市", "嘉義縣", "台南市", "高雄市", "台東縣", "屏東縣", "澎湖縣", "金門縣", "連江縣"] }
+              - { label: "可配合搬遷", name: "relocate", widget: "boolean", default: false }
+              - { label: "海外", name: "overseas", widget: "boolean", default: false }
+              - { label: "海外地區（選填，例：日本；留空只顯示「海外」）", name: "overseasNote", widget: "string", required: false }
+              - { label: "期待的工作類型（可複選；沒勾的會以淡色顯示）", name: "workTypes", widget: "select", multiple: true, options: ["遠端", "混合", "現場"] }
+              - { label: "首屏顯示「期待」一行", name: "showInHero", widget: "boolean", default: true }
           # 履歷是文件不是圖片，改存 /assets/docs（原本與照片混在 /assets/images）
           - label: "履歷 PDF（上傳後自動接上下載鈕）"
             name: "resume"
