@@ -38,7 +38,7 @@
       var mock = el('div', { background: r.g, color: ink, border: '1.5px solid ' + ink, fontFamily: 'system-ui,"PingFang TC","Microsoft JhengHei",sans-serif' }, [
         el('div', { display: 'flex', gap: 16, padding: '22px 22px 10px', alignItems: 'flex-start', flexWrap: 'wrap' }, [
           el('div', { writingMode: 'vertical-rl', fontFamily: serif, fontWeight: 900, fontSize: 44, lineHeight: 1, background: 'linear-gradient(90deg,transparent 30%,' + r.s + ' 30%)' }, '陳家輝'),
-          el('div', { position: 'relative', width: 130, height: 130, background: dots + ',' + r.p, flex: '0 0 auto' }, [
+          el('div', { position: 'relative', width: 130, height: 130, background: dots + ',' + (r.duo || r.p), flex: '0 0 auto' }, [
             el('span', { position: 'absolute', right: -8, bottom: -10, background: r.p, color: r.onp, border: '2px solid ' + r.g, writingMode: 'vertical-rl', fontFamily: serif, fontWeight: 900, fontSize: 13, padding: '5px 4px', transform: 'rotate(4deg)' }, '家輝')
           ]),
           el('div', { flex: '1 1 200px', minWidth: 0 }, [
