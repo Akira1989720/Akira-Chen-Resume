@@ -38,7 +38,7 @@ const { hero, about, footer, brandZh, brandEn } = site;
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <p class="sidenote">{hero.sidenote.split('→')[0]}<span class="arrow">→</span>{hero.sidenote.split('→')[1]}</p>
+          <p class="sidenote">{hero.sidenote.includes('→') ? (<>{hero.sidenote.split('→')[0]}<span class="arrow">→</span>{hero.sidenote.split('→').slice(1).join('→')}</>) : hero.sidenote}</p>
           <h1 class="reveal" set:html={displayHtml(hero.heading)}></h1>
           <p class="hero-name reveal">{hero.name}</p>
           <div class="position reveal">
