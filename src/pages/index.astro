@@ -80,7 +80,7 @@ const sidenote = String(hero.sidenote || '').trim();
             <span class="want-txt" aria-hidden="true">
               <b>期待</b>
               {jobCities.length > 0 && <span class="want-cities">{jobCities.map((n, i) => <span class="nw">{shortName(n)}{i < jobCities.length - 1 ? '・' : ''}</span>)}</span>}
-              {(jobExtra.length > 0 || jobTypes.length > 0) && <span class="want-more">{[jobExtra.join('・'), jobTypes.join('・')].filter(Boolean).join('｜')}</span>}
+              {(jobExtra.length > 0 || jobTypes.length > 0) && <span class="want-more">{[jobExtra.join('・'), jobTypes.join('・')].filter(Boolean).join('　')}</span>}
             </span>
           </a>
         )}
