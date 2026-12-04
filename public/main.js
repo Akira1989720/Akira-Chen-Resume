@@ -134,8 +134,8 @@ runSafely("scrollspy", function () {
   });
   if (!Object.keys(navMap).length) return;
 
-  /* more 併入 projects、education 併入 skills，與版面色帶分組一致 */
-  var GROUP = { more: "projects", education: "skills" };
+  /* 更多經歷、教育、最近在聽併入「技能」一組（2026-12 區塊順序調整） */
+  var GROUP = { more: "skills", education: "skills", listening: "skills" };
 
   function setCurrent(id) {
     Object.keys(navMap).forEach(function (k) {
@@ -154,7 +154,7 @@ runSafely("scrollspy", function () {
     { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
   );
 
-  ["about", "capabilities", "projects", "more", "experience", "skills", "education", "contact"]
+  ["projects", "capabilities", "experience", "about", "listening", "skills", "more", "education", "contact"]
     .forEach(function (id) {
       var el = document.getElementById(id);
       if (el) spy.observe(el);
@@ -193,6 +193,37 @@ runSafely("youtube-facade", function () {
         e.preventDefault();
         play();
       }
+    });
+  });
+});
+
+/* ------------------------------------------------------------
+   5b. 最近在聽：點「播放」才載入 Spotify／YouTube 官方播放器
+   （沒有 JS 時，旁邊的「在 ○○ 開啟」連結仍可用）
+   ------------------------------------------------------------ */
+runSafely("music-facade", function () {
+  var ALLOWED = /^https:\/\/(open\.spotify\.com\/embed\/|www\.youtube-nocookie\.com\/embed\/)/;
+  document.querySelectorAll(".play[data-embed]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var tape = btn.closest(".tape");
+      var box = tape && tape.querySelector(".player");
+      var src = btn.getAttribute("data-embed") || "";
+      if (!box || !ALLOWED.test(src)) return;
+      if (!box.dataset.loaded) {
+        var f = document.createElement("iframe");
+        f.src = src;
+        f.title = btn.getAttribute("data-title") || "音樂播放器";
+        f.height = btn.getAttribute("data-h") || "352";
+        f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+        f.loading = "lazy";
+        box.appendChild(f);
+        box.dataset.loaded = "1";
+      }
+      var open = box.hidden;
+      box.hidden = !open;
+      btn.textContent = open ? "■ 收起" : "▶ 播放";
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) box.querySelector("iframe").focus();
     });
   });
 });

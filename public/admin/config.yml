@@ -35,12 +35,31 @@ collections:
             widget: "object"
             collapsed: false   # 預設展開，避免 CTA 等欄位被摺疊起來找不到
             fields:
-              - { label: "側註（用 → 分隔）", name: "sidenote", widget: "string" }
-              - { label: "主標題", name: "heading", widget: "text", hint: "要換行的地方直接按 Enter。請勿用空白鍵排版——空白在手機上會變成句子中間的空洞，斷行位置也會跑掉。" }
-              - { label: "姓名", name: "name", widget: "string" }
-              - { label: "定位（中）", name: "positionZh", widget: "string" }
+              - { label: "姓名（首屏直排大字）", name: "name", widget: "string" }
+              - { label: "一句話（名字旁的大標）", name: "tagline", widget: "string", required: false, hint: "建議 20 字內，手機上兩行以內最好看。" }
+              - { label: "側註（手寫字）", name: "sidenote", widget: "string" }
+              - { label: "定位（中）", name: "positionZh", widget: "string", hint: "用「・」分隔，每個詞會變成一張貼紙。建議 4–6 個。" }
               - { label: "定位（英）", name: "positionEn", widget: "string" }
-              - { label: "簡介（可用 **粗體**）", name: "lede", widget: "text" }
+              - { label: "一句介紹", name: "intro", widget: "string", required: false }
+              - label: "Now learning 便利貼"
+                name: "learning"
+                widget: "object"
+                required: false
+                fields:
+                  - { label: "標籤", name: "label", widget: "string", default: "Now learning" }
+                  - { label: "正在學什麼", name: "text", widget: "string", hint: "留空則不顯示便利貼。" }
+                  - { label: "小註記（選填）", name: "note", widget: "string", required: false }
+              - label: "成果數字（首屏，建議 3 組）"
+                name: "proof"
+                widget: "list"
+                required: false
+                max: 3
+                summary: "{{fields.value}}｜{{fields.label}}"
+                fields:
+                  - { label: "數字", name: "value", widget: "string" }
+                  - { label: "說明", name: "label", widget: "string" }
+              - { label: "詩句（顯示在「關於」直排手寫）", name: "heading", widget: "text", hint: "要換行的地方直接按 Enter。請勿用空白鍵排版。" }
+              - { label: "自介長文（顯示在「關於」，可用 **粗體**）", name: "lede", widget: "text" }
               # 兩顆按鈕的連結目標固定在版型裡，這裡只控制顯示文字
               - { label: "CTA 按鈕一・實心（文字）", name: "ctaPrimary", widget: "string", hint: "首屏最左邊的深綠實心按鈕，點擊跳到「聯絡」區。建議填：馬上發個信給 Akira" }
               - { label: "CTA 按鈕二・線框（文字）", name: "ctaSecondary", widget: "string", hint: "首屏中間的線框按鈕，點擊跳到「精選專案」區。建議填：查看精選專案" }
@@ -60,6 +79,40 @@ collections:
               - { label: "主題句", name: "motto", widget: "string" }
               - { label: "版權", name: "copyright", widget: "string" }
               - { label: "保密說明", name: "note", widget: "text" }
+
+      # ---------- 品牌色 ----------
+      - name: "theme"
+        label: "品牌色"
+        file: "src/data/theme.json"
+        fields:
+          - label: "現成配色"
+            name: "preset"
+            widget: "select"
+            default: "廟埕"
+            options: ["廟埕", "媽祖繞境", "藍染布", "海港", "稻田", "茶園", "古厝", "鐵道便當", "柿子季", "夜市", "鳳梨田", "延續現行"]
+            hint: "先選一組配色。下面三個色盤留空就用這組；填了某一格，就只換掉那一個顏色。字的黑白會自動判斷。"
+          - { label: "主色（選填，覆蓋）", name: "primary", widget: "color", required: false, allowInput: true, hint: "用在照片網點、印章、路線圖、聯絡區色塊。" }
+          - { label: "輔色（選填，覆蓋）", name: "secondary", widget: "color", required: false, allowInput: true, hint: "用在名字底色、貼紙、數字螢光筆。" }
+          - { label: "紙色（選填，覆蓋）", name: "paper", widget: "color", required: false, allowInput: true, hint: "整頁底色，請選很淺的顏色；太深時會自動退回配色預設紙色。" }
+
+      # ---------- 最近在聽 ----------
+      - name: "music"
+        label: "最近在聽"
+        file: "src/data/music.json"
+        fields:
+          - { label: "區塊標題", name: "heading", widget: "string", default: "最近在聽" }
+          - { label: "開場白（選填，手寫字）", name: "lede", widget: "string", required: false }
+          - label: "專輯（最多 3 張；一張都沒有時整區不顯示）"
+            name: "items"
+            widget: "list"
+            required: false
+            max: 3
+            summary: "{{fields.title}}｜{{fields.artist}}"
+            fields:
+              - { label: "專輯名稱", name: "title", widget: "string" }
+              - { label: "歌手", name: "artist", widget: "string", required: false }
+              - { label: "一句話推薦（選填）", name: "note", widget: "string", required: false }
+              - { label: "分享連結", name: "url", widget: "string", required: false, hint: "貼 Spotify 或 YouTube Music 的「分享」連結（專輯、播放清單或單曲）。訪客按「播放」才會載入播放器。" }
 
       # ---------- 核心能力 ----------
       - name: "capabilities"

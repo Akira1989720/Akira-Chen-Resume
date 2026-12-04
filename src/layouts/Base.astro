@@ -1,7 +1,12 @@
 ---
 import site from '../data/site.json';
+import themeData from '../data/theme.json';
+import { themeCss, resolveTheme } from '../lib/theme.js';
 import '../styles-global.css';
 const { seo } = site;
+/* 品牌色：後台「品牌色」設定，建置時轉成 CSS 變數 */
+const brandCss = themeCss(themeData);
+const brand = resolveTheme(themeData);
 /* astro.config 未設 site 時的備援站點，避免 canonical / OG 輸出 'https://your-domain/' */
 const SITE_FALLBACK = 'https://kaleidoscopic-mooncake-8224f5.netlify.app';
 const base = Astro.site ?? new URL(SITE_FALLBACK);
@@ -43,8 +48,9 @@ const ogImage = new URL(seo.ogImage, base).href;
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&display=swap" />
-  <meta name="theme-color" content="#1F4A46" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&family=Noto+Serif+TC:wght@900&display=swap" />
+  <meta name="theme-color" content={brand.g} />
+  <style set:html={brandCss}></style>
 
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context":"https://schema.org","@type":"Person","name":"陳家輝",
