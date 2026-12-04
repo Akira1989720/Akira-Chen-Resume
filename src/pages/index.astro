@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { inline, richText, youtubeId, displayHtml } from '../lib/inline.js';
+import { musicEmbed } from '../lib/music.js';
 import site from '../data/site.json';
 import capabilitiesData from '../data/capabilities.json';
 const capabilities = capabilitiesData.items;
@@ -14,101 +15,93 @@ import skills from '../data/skills.json';
 import educationData from '../data/education.json';
 const education = educationData.items;
 import contact from '../data/contact.json';
+import music from '../data/music.json';
 const { hero, about, footer, brandZh, brandEn } = site;
+
+/* 首屏：名字（後台「姓名」，空白時退回品牌中文） */
+const heroName = (hero.name || '').trim() || brandZh;
+/* 定位：依「・」切成貼紙 */
+const posTags = String(hero.positionZh || '').split(/[・·]/).map((s) => s.trim()).filter(Boolean);
+/* 現職：自動取工作經歷第一筆（年份含「迄今／至今／現在」才顯示） */
+const current = experience[0] && /迄今|至今|現在|present/i.test(experience[0].year || '') ? experience[0] : null;
+const proof = (hero.proof || []).filter((x) => x && x.value);
+const learning = hero.learning && hero.learning.text ? hero.learning : null;
+/* 最近在聽：沒有填任何專輯時整區不顯示 */
+const albums = (music.items || []).filter((a) => a && a.title).slice(0, 3).map((a) => ({ ...a, em: musicEmbed(a.url) }));
+const sidenote = String(hero.sidenote || '').trim();
 ---
 <Base>
 <header class="nav">
   <div class="nav-inner">
-    <a class="brand" href="#hero" aria-label="陳家輝 首頁">{brandZh}<span class="en">{brandEn}</span></a>
+    <a class="brand" href="#hero" aria-label={`${heroName} 首頁`}>{brandZh}<span class="en">{brandEn}</span></a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">選單 ＋</button>
     <nav class="nav-links" id="navLinks" aria-label="主要導覽">
-      <a class="navlink" href="#about">關於<small>About</small></a>
-      <a class="navlink" href="#capabilities">能力<small>Capabilities</small></a>
-      <a class="navlink" href="#projects">專案<small>Projects</small></a>
-      <a class="navlink" href="#experience">經歷<small>Experience</small></a>
-      <a class="navlink" href="#skills">技能<small>Skills</small></a>
-      <a class="navlink" href="#contact">聯絡<small>Contact</small></a>
+      <a class="navlink" href="#projects">專案</a>
+      <a class="navlink" href="#capabilities">能力</a>
+      <a class="navlink" href="#experience">經歷</a>
+      <a class="navlink" href="#about">關於</a>
+      <a class="navlink" href="#skills">技能</a>
+      <a class="navlink" href="#contact">聯絡</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <!-- HERO -->
-  <section id="hero" class="hero" style="border-top:none;">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <p class="sidenote">{hero.sidenote.includes('→') ? (<>{hero.sidenote.split('→')[0]}<span class="arrow">→</span>{hero.sidenote.split('→').slice(1).join('→')}</>) : hero.sidenote}</p>
-          <h1 class="reveal" set:html={displayHtml(hero.heading)}></h1>
-          <p class="hero-name reveal">{hero.name}</p>
-          <div class="position reveal">
-            <div class="zh">{hero.positionZh}</div>
-            <div class="en">{hero.positionEn}</div>
-          </div>
-          <div class="hero-lede reveal" set:html={richText(hero.lede)}></div>
-          <div class="cta-row reveal">
-            {/* 位階：聯絡（最高、最左）→ 專案 → 履歷 */}
-            <a class="btn btn-primary" href="#contact">{hero.ctaPrimary}</a>
-            <a class="btn btn-secondary" href="#projects">{hero.ctaSecondary}</a>
-            {contact.resume
-              ? <a class="btn btn-tertiary" href={contact.resume} target="_blank" rel="noopener noreferrer">履歷下載 <span class="tag">PDF</span></a>
-              : <a class="btn btn-tertiary" href="#" id="resumeBtn" aria-label="下載履歷（檔案待補）">履歷下載 <span class="tag">PDF・待補</span></a>}
-          </div>
+  <!-- HERO：名字＋一句話 → 定位 → 現職 → 證據 → 行動 -->
+  <section id="hero" class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-pic">
+        <h1 class="vname"><span class="vname-zh">{heroName}</span><span class="vname-en" lang="en">{brandEn}</span></h1>
+        <div class="phw">
+          <span class="disc" aria-hidden="true"></span>
+          <figure class="hero-ph">
+            <img src={hero.portrait} width="412" height="515" alt={hero.portraitAlt} loading="eager" decoding="async" />
+            <span class="seal" aria-hidden="true">{brandZh}</span>
+          </figure>
         </div>
-        <figure class="hero-portrait-fig reveal" style="margin:0;">
-          <img class="hero-portrait-img" src={hero.portrait} width="412" height="515" alt={hero.portraitAlt} loading="eager" decoding="async" />
-        </figure>
       </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="wrap">
-      <h2 class="eyebrow">About ／ 關於</h2>
-      <div class="prose">
-        <div class="lede" set:html={richText(about.lede)}></div>
-        <div class="prose-body" set:html={richText(about.para2)}></div>
+      <div class="hero-text">
+        {hero.tagline && <p class="tagline kp">{hero.tagline}</p>}
+        {sidenote && <p class="note">{sidenote}</p>}
+        {posTags.length > 0 && (
+          <ul class="tags" aria-label="專業定位">{posTags.map((t) => <li>{t}</li>)}</ul>
+        )}
+        {hero.positionEn && <p class="posen">{hero.positionEn}</p>}
+        {current && <p class="now"><b>現職</b>{current.org}（{current.year}）</p>}
+        {hero.intro && <p class="intro">{hero.intro}</p>}
+        {learning && (
+          <div class="learn">
+            <b>{learning.label || 'Now learning'}</b>
+            <span>{learning.text}</span>
+            {learning.note && <small>{learning.note}</small>}
+          </div>
+        )}
+        <div class="cta-row">
+          {/* 位階：聯絡（最高、最左）→ 專案 → 履歷 */}
+          <a class="btn btn-primary" href="#contact">{hero.ctaPrimary}</a>
+          <a class="btn btn-secondary" href="#projects">{hero.ctaSecondary}</a>
+          {contact.resume
+            ? <a class="btn btn-tertiary" href={contact.resume} target="_blank" rel="noopener noreferrer">履歷下載 <span class="tag">PDF</span></a>
+            : <a class="btn btn-tertiary" href="#" id="resumeBtn" aria-label="下載履歷（檔案待補）">履歷下載 <span class="tag">PDF・待補</span></a>}
+        </div>
       </div>
-      <p class="path" aria-label="職涯脈絡">
-        {about.path.map((n, i) => (
-          <>
-            <span class="node">{n}</span>
-            {i < about.path.length - 1 && <span class="sep" aria-hidden="true">・</span>}
-          </>
-        ))}
-      </p>
-    </div>
-  </section>
-
-  <!-- CAPABILITIES -->
-  <section id="capabilities">
-    <div class="wrap">
-      <h2 class="eyebrow">Capabilities ／ 我能解決的問題</h2>
-      <div class="caps">
-        {capabilities.map((c) => (
-          <article class="cap">
-            <div class="cap-num">{c.num}</div>
-            <div>
-              <h3 set:html={displayHtml(c.title)}></h3>
-              <div class="cap-body" set:html={richText(c.body)}></div>
-            </div>
-          </article>
-        ))}
-      </div>
+      {proof.length > 0 && (
+        <ul class="proof" aria-label="成果數字">
+          {proof.map((x) => <li><b>{x.value}</b><span>{x.label}</span></li>)}
+        </ul>
+      )}
     </div>
   </section>
 
   <!-- SELECTED PROJECTS -->
   <section id="projects">
     <div class="wrap">
-      <h2 class="eyebrow">Selected Projects ／ 精選專案</h2>
+      <h2 class="sec">精選專案</h2>
       {projects.map((p, i) => {
         const vid = youtubeId(p.video || (String(p.image || '').includes('youtu') ? p.image : ''));
-        const num = String(i + 1).padStart(2, '0');
         return (
         <article class="proj reveal">
-          <p class="proj-num" aria-hidden="true">{num}</p>
+          <span class="stamp" aria-hidden="true">{p.period}</span>
           {vid
             ? <div class="proj-media yt-facade" data-yt={vid} data-title={p.imageAlt || p.title}>
                 <img src={`https://i.ytimg.com/vi/${vid}/hqdefault.jpg`} width="1600" height="900" loading="lazy" decoding="async" alt={p.imageAlt || p.title} />
@@ -162,55 +155,94 @@ const { hero, about, footer, brandZh, brandEn } = site;
     </div>
   </section>
 
-  <!-- MORE EXPERIENCE -->
-  <section id="more">
+  <!-- CAPABILITIES -->
+  <section id="capabilities">
     <div class="wrap">
-      <h2 class="eyebrow">More Experience ／ 更多經歷</h2>
-      <div class="more-grid">
-        {more.map((m) => (
-          <article class="mx">
-            <div class="yr">{m.year}</div>
-            <div class="mx-body">
-              <div class="mx-text">
-                <h3 set:html={displayHtml(m.title)}></h3>
-                <div class="role">{m.role}</div>
-                <p>{m.body}</p>
-              </div>
-              {m.image && (
-                <figure class="mx-fig">
-                  <img src={m.image} width="320" height="240" loading="lazy" decoding="async" alt={m.imageAlt || m.title} />
-                </figure>
-              )}
-            </div>
+      <h2 class="sec">我能解決的問題</h2>
+      <div class="caps">
+        {capabilities.map((c) => (
+          <article class="cap">
+            <div class="cap-num" aria-hidden="true">{c.num}</div>
+            <h3 set:html={displayHtml(c.title)}></h3>
+            <div class="cap-body" set:html={richText(c.body)}></div>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- CAREER -->
+  <!-- CAREER：路線圖 -->
   <section id="experience">
     <div class="wrap">
-      <h2 class="eyebrow">Career ／ 工作經歷</h2>
-      <div class="tl">
+      <h2 class="sec">工作經歷</h2>
+      <ol class="route">
         {experience.map((e) => (
-          <div class="tl-row">
-            <div class="tl-yr">{e.year}</div>
+          <li class="stop">
+            <span class="dot" aria-hidden="true"></span>
             <div>
+              <p class="stop-yr">{e.year}</p>
               <h3 class="tl-title" set:html={displayHtml(e.title)}></h3>
               <p class="tl-org">{e.org}</p>
-              <p>{e.body}</p>
+              <p class="tl-body">{e.body}</p>
             </div>
-          </div>
+          </li>
         ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ABOUT：原首屏的詩句與自介搬到這裡，文字不變 -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <aside class="about-side">
+        {hero.heading && <p class="poem" set:html={displayHtml(hero.heading)}></p>}
+        <p class="path" aria-label="職涯脈絡">
+          {about.path.map((n) => <span class="node">{n}</span>)}
+        </p>
+      </aside>
+      <div class="prose">
+        <h2 class="sec">關於</h2>
+        <div class="lede" set:html={richText(about.lede)}></div>
+        <div class="prose-body" set:html={richText(hero.lede)}></div>
+        <div class="prose-body" set:html={richText(about.para2)}></div>
       </div>
     </div>
   </section>
 
+  {albums.length > 0 && (
+  <!-- 最近在聽：點「播放」才載入官方播放器 -->
+  <section id="listening">
+    <div class="wrap">
+      <h2 class="sec">{music.heading || '最近在聽'}</h2>
+      {music.lede && <p class="listen-lede">{music.lede}</p>}
+      <div class="shelf">
+        {albums.map((a) => (
+          <article class="tape">
+            <div class="cas" aria-hidden="true">
+              <div class="lab"><p>{a.title}</p>{a.artist && <small>{a.artist}</small>}</div>
+              <div class="win"><i></i><i></i></div>
+            </div>
+            <h3 class="tape-title">{a.title}</h3>
+            {a.artist && <p class="tape-artist">{a.artist}</p>}
+            {a.note && <p class="tape-note">{a.note}</p>}
+            {a.em
+              ? <div class="tape-actions">
+                  <button type="button" class="play" data-embed={a.em.embed} data-h={a.em.height} data-title={`${a.em.platform}：${a.title}`} aria-label={`播放：${a.title}`}>▶ 播放</button>
+                  <a class="tape-link" href={a.em.href} target="_blank" rel="noopener noreferrer">在 {a.em.platform} 開啟 ↗</a>
+                </div>
+              : a.url && <div class="tape-actions"><a class="tape-link" href={a.url} target="_blank" rel="noopener noreferrer">開啟連結 ↗</a></div>}
+            <div class="player" hidden></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  )}
+
   <!-- SKILLS -->
   <section id="skills">
     <div class="wrap">
-      <h2 class="eyebrow">Skills &amp; Tools ／ 技能與工具</h2>
+      <h2 class="sec">技能與工具</h2>
       <div class="skills">
         {skills.groups.map((g) => (
           <div class="skill"><h3>{g.heading}</h3><p>{g.body}</p></div>
@@ -235,10 +267,36 @@ const { hero, about, footer, brandZh, brandEn } = site;
     </div>
   </section>
 
+  <!-- MORE EXPERIENCE -->
+  <section id="more">
+    <div class="wrap">
+      <h2 class="sec">更多經歷</h2>
+      <div class="more-grid">
+        {more.map((m) => (
+          <article class="mx">
+            <span class="stamp">{m.year}</span>
+            <div class="mx-body">
+              <div class="mx-text">
+                <h3 set:html={displayHtml(m.title)}></h3>
+                <div class="role">{m.role}</div>
+                <p>{m.body}</p>
+              </div>
+              {m.image && (
+                <figure class="mx-fig">
+                  <img src={m.image} width="320" height="240" loading="lazy" decoding="async" alt={m.imageAlt || m.title} />
+                </figure>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- EDUCATION -->
   <section id="education">
     <div class="wrap">
-      <h2 class="eyebrow">Education &amp; Training ／ 教育與培訓</h2>
+      <h2 class="sec">教育與培訓</h2>
       {education.map((ed) => (
         <div class="edu-row">
           <div class="yr">{ed.year}</div>
@@ -251,10 +309,10 @@ const { hero, about, footer, brandZh, brandEn } = site;
     </div>
   </section>
 
-  <!-- CONTACT -->
+  <!-- CONTACT：全站唯一的主色大色塊 -->
   <section id="contact">
     <div class="wrap">
-      <h2 class="eyebrow">Contact ／ 聯絡</h2>
+      <h2 class="sec">聯絡</h2>
       <p class="contact-lede" set:html={displayHtml(contact.lede)}></p>
       <p class="contact-sub">{contact.sub}</p>
       <div class="contact-list">
