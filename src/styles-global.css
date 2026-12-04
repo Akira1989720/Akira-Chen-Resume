@@ -98,6 +98,20 @@ section{ padding-block:calc(var(--gap) * .6); }
 .vname-zh{ position:relative; z-index:1; }
 .vname-en{ display:block; font-family:var(--font-body); font-size:12px; font-weight:700; letter-spacing:.32em; margin-right:8px; position:relative; z-index:1; }
 .phw{ position:relative; }
+/* 首屏「期待」小卡：照片下方，小地圖＋地點／其他／工作類型，點了跳到聯絡區的求職卡 */
+.want-card{ grid-column:1 / -1; display:flex; gap:14px; align-items:center; margin-top:18px; padding:12px 16px 12px 12px; background:var(--card); border:1.5px dashed var(--ink); color:var(--ink); text-decoration:none; transform:rotate(-.6deg); }
+.want-card:hover{ border-style:solid; }
+.want-map{ width:48px; height:auto; flex:none; }
+.want-map path{ fill:color-mix(in srgb,var(--ink) 14%,var(--card)); }
+.want-map path.on{ fill:color-mix(in srgb,var(--s) 70%,var(--card)); }
+.want-map circle{ fill:var(--pc); }
+.want-txt{ display:flex; flex-direction:column; gap:2px; font-size:14.5px; line-height:1.55; min-width:0; }
+.want-txt b{ font-size:13px; letter-spacing:.08em; }
+.want-cities{ font-weight:700; }
+.want-cities .nw{ white-space:nowrap; }
+/* 桌面：放在照片正下方（直排名字右側），往右延伸到黑膠下方，左右兩欄高度差不多 */
+@media (min-width:900px){ .hero-pic .vname{ grid-row:span 2; } .want-card{ grid-column:2; width:calc(100% + 90px); margin-top:8px; } }
+.want-more{ color:var(--ink-soft); }
 .disc{
   position:absolute; top:8%; right:-34%; width:82%; aspect-ratio:1/1; border-radius:50%; z-index:0;
   background:radial-gradient(circle,transparent 0 20%,var(--ink) 20.5% 22%,transparent 22.5%),
@@ -123,7 +137,6 @@ section{ padding-block:calc(var(--gap) * .6); }
 .posen{ font-size:13px; letter-spacing:.04em; color:var(--ink-soft); margin:0 0 8px; }
 .now{ font-size:15px; margin:0 0 6px; }
 .now b{ margin-right:10px; }
-.now.want .sep{ color:var(--ink-soft); margin:0 2px; }
 .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 .intro{ margin:0; }
 

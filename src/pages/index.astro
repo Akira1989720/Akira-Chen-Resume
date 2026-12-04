@@ -71,6 +71,19 @@ const sidenote = String(hero.sidenote || '').trim();
             <span class="seal" aria-hidden="true">{brandZh}</span>
           </figure>
         </div>
+        {heroWant && (
+          <a class="want-card" href="#contact" aria-label={`期待：${heroWant.join('，')}（前往聯絡區）`}>
+            <svg class="want-map" viewBox={VIEWBOX} aria-hidden="true">
+              {ORDER.map((n) => <path class={jobCities.includes(n) ? 'on' : ''} d={PATHS[n]} />)}
+              {jobCities.map((n) => <circle cx={CENTS[n][0]} cy={CENTS[n][1]} r="16" />)}
+            </svg>
+            <span class="want-txt" aria-hidden="true">
+              <b>期待</b>
+              {jobCities.length > 0 && <span class="want-cities">{jobCities.map((n, i) => <span class="nw">{shortName(n)}{i < jobCities.length - 1 ? '・' : ''}</span>)}</span>}
+              {(jobExtra.length > 0 || jobTypes.length > 0) && <span class="want-more">{[jobExtra.join('・'), jobTypes.join('・')].filter(Boolean).join('｜')}</span>}
+            </span>
+          </a>
+        )}
       </div>
       <div class="hero-text">
         {hero.tagline && <p class="tagline kp">{hero.tagline}</p>}
@@ -80,7 +93,6 @@ const sidenote = String(hero.sidenote || '').trim();
         )}
         {hero.positionEn && <p class="posen">{hero.positionEn}</p>}
         {current && <p class="now"><b>現職</b>{current.org}（{current.year}）</p>}
-        {heroWant && <p class="now want"><b>期待</b>{heroWant.map((part, i) => <>{i > 0 && <span class="sep">｜</span>}{part}</>)}</p>}
         {hero.intro && <p class="intro">{hero.intro}</p>}
         {learning && (
           <div class="learn">
