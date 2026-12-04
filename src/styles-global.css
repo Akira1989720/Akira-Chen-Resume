@@ -374,6 +374,10 @@ details[open] .chev{ transform:rotate(90deg); }
 .contact-item{ display:flex; gap:16px; flex-wrap:wrap; }
 .contact-item .k{ min-width:6em; font-weight:700; }
 .social-links{ display:flex; flex-wrap:wrap; gap:6px 16px; }
+/* 社群連結前的品牌圖示（跟著文字顏色） */
+.sns{ display:inline-flex; align-items:center; gap:8px; text-decoration:none; }
+.sns .t{ text-decoration:underline; text-decoration-color:currentColor; text-underline-offset:.18em; }
+.sns .ico{ width:1.1em; height:1.1em; flex:none; fill:currentColor; }
 .handle{ margin-left:6px; opacity:.85; }
 .focus-areas{ display:flex; flex-wrap:wrap; gap:8px; }
 #contact .chip{ background:var(--s); color:var(--ons); border-color:var(--ink); }

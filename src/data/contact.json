@@ -15,5 +15,17 @@
     "ESG / SDGs",
     "地方創生",
     "未來永續"
+  ],
+  "social": [
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/akira1989720/",
+      "handle": "@akira1989720"
+    },
+    {
+      "label": "Threads",
+      "url": "https://www.threads.com/@akira1989720",
+      "handle": "@akira1989720"
+    }
   ]
 }
