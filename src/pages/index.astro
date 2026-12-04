@@ -15,6 +15,7 @@ import skills from '../data/skills.json';
 import educationData from '../data/education.json';
 const education = educationData.items;
 import contact from '../data/contact.json';
+import { ICONS, iconKey } from '../lib/social-icons.js';
 import music from '../data/music.json';
 const { hero, about, footer, brandZh, brandEn } = site;
 
@@ -324,12 +325,12 @@ const sidenote = String(hero.sidenote || '').trim();
       <p class="contact-sub">{contact.sub}</p>
       <div class="contact-list">
         <div class="contact-item"><span class="k">Email</span><span class="v"><a class="lift" href={'mailto:' + contact.email}>{contact.email}</a></span></div>
-        <div class="contact-item"><span class="k">LinkedIn</span><span class="v"><a class="lift" href={contact.linkedin} target="_blank" rel="noopener noreferrer">{contact.linkedinLabel} ↗</a></span></div>
+        <div class="contact-item"><span class="k">LinkedIn</span><span class="v"><a class="lift sns" href={contact.linkedin} target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS.linkedin} /></svg><span class="t">{contact.linkedinLabel}</span> ↗</a></span></div>
         {contact.social && contact.social.length > 0 && (
           <div class="contact-item"><span class="k">社群</span><span class="v social-links">
             {contact.social.map((s) => (
-              <a class="lift" href={s.url} target="_blank" rel="noopener noreferrer">
-                {s.label}{s.handle && <span class="handle">{s.handle}</span>} ↗
+              <a class="lift sns" href={s.url} target="_blank" rel="noopener noreferrer">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[iconKey(s.label, s.url)]} /></svg><span class="t">{s.label}</span>{s.handle && <span class="handle">{s.handle}</span>} ↗
               </a>
             ))}
           </span></div>

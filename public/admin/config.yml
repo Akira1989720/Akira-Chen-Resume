@@ -235,7 +235,7 @@ collections:
             required: false
             summary: "{{fields.label}}"
             fields:
-              - { label: "平台名稱（例：Instagram、Threads、Facebook）", name: "label", widget: "string" }
+              - { label: "平台名稱（例：Instagram、Threads、Facebook）", name: "label", widget: "string", hint: "寫 Instagram、Threads、Facebook、YouTube、X 會自動配上官方圖示，其他平台顯示通用連結圖示" }
               - { label: "網址（含 https://）", name: "url", widget: "string" }
               - { label: "顯示帳號或說明（選填，例：@akira1989720）", name: "handle", widget: "string", required: false }
           # 履歷是文件不是圖片，改存 /assets/docs（原本與照片混在 /assets/images）
