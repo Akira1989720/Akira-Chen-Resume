@@ -212,35 +212,6 @@ const sidenote = String(hero.sidenote || '').trim();
   </section>
 
   {albums.length > 0 && (
-  <!-- 最近在聽：點「播放」才載入官方播放器 -->
-  <section id="listening">
-    <div class="wrap">
-      <h2 class="sec reveal">{music.heading || '最近在聽'}</h2>
-      {music.lede && <p class="listen-lede">{music.lede}</p>}
-      <div class="shelf">
-        {albums.map((a) => (
-          <article class="tape reveal">
-            <div class="cas" aria-hidden="true">
-              <div class="lab"><p>{a.title}</p>{a.artist && <small>{a.artist}</small>}</div>
-              <div class="win"><i></i><i></i></div>
-            </div>
-            <h3 class="tape-title">{a.title}</h3>
-            {a.artist && <p class="tape-artist">{a.artist}</p>}
-            {a.note && <p class="tape-note">{a.note}</p>}
-            {a.em
-              ? <div class="tape-actions">
-                  <button type="button" class="play" data-embed={a.em.embed} data-h={a.em.height} data-title={`${a.em.platform}：${a.title}`} aria-label={`播放：${a.title}`}>▶ 播放</button>
-                  <a class="tape-link lift" href={a.em.href} target="_blank" rel="noopener noreferrer">在 {a.em.platform} 開啟 ↗</a>
-                </div>
-              : a.url && <div class="tape-actions"><a class="tape-link lift" href={a.url} target="_blank" rel="noopener noreferrer">開啟連結 ↗</a></div>}
-            <div class="player" hidden></div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-  )}
-
   <!-- SKILLS -->
   <section id="skills">
     <div class="wrap">
@@ -310,6 +281,35 @@ const sidenote = String(hero.sidenote || '').trim();
       ))}
     </div>
   </section>
+
+  <!-- 最近在聽：點「播放」才載入官方播放器 -->
+  <section id="listening">
+    <div class="wrap">
+      <h2 class="sec reveal">{music.heading || '最近在聽'}</h2>
+      {music.lede && <p class="listen-lede">{music.lede}</p>}
+      <div class="shelf">
+        {albums.map((a) => (
+          <article class="tape reveal">
+            <div class="cas" aria-hidden="true">
+              <div class="lab"><p>{a.title}</p>{a.artist && <small>{a.artist}</small>}</div>
+              <div class="win"><i></i><i></i></div>
+            </div>
+            <h3 class="tape-title">{a.title}</h3>
+            {a.artist && <p class="tape-artist">{a.artist}</p>}
+            {a.note && <p class="tape-note">{a.note}</p>}
+            {a.em
+              ? <div class="tape-actions">
+                  <button type="button" class="play" data-embed={a.em.embed} data-h={a.em.height} data-title={`${a.em.platform}：${a.title}`} aria-label={`播放：${a.title}`}>▶ 播放</button>
+                  <a class="tape-link lift" href={a.em.href} target="_blank" rel="noopener noreferrer">在 {a.em.platform} 開啟 ↗</a>
+                </div>
+              : a.url && <div class="tape-actions"><a class="tape-link lift" href={a.url} target="_blank" rel="noopener noreferrer">開啟連結 ↗</a></div>}
+            <div class="player" hidden></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  )}
 
   <!-- CONTACT：全站唯一的主色大色塊 -->
   <section id="contact">
