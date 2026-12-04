@@ -257,26 +257,46 @@ details[open] .chev{ transform:rotate(90deg); }
    最近在聽：卡帶架
    ============================================================ */
 .listen-lede{ font-family:var(--font-hand); font-size:18px; margin:-10px 0 18px; }
-.shelf{ display:grid; gap:18px; align-items:start; }
+/* 卡片等高、各列對齊：卡帶／文字／按鈕／播放器四列用 subgrid 共用列高，
+   標題較長的那張會撐高「文字」那一列，三張的按鈕仍在同一條線上 */
+.shelf{ display:grid; column-gap:18px; row-gap:0; grid-template-rows:auto auto auto auto; }
 @media (min-width:760px){ .shelf{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media (max-width:759px){
   .shelf{ grid-auto-flow:column; grid-auto-columns:80%; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; }
   .tape{ scroll-snap-align:start; }
 }
-.tape{ background:var(--card); border:2px solid var(--ink); padding:14px; }
-.cas{ position:relative; aspect-ratio:1.6/1; background:var(--p); border:2px solid var(--ink); border-radius:8px; padding:9% 7% 0; margin-bottom:12px; }
-.cas .lab{ background:var(--g); border-radius:3px; height:58%; padding:6px 8px; overflow:hidden; }
-.cas .lab p{ margin:0; font-family:var(--font-hand); font-size:16px; line-height:1.3; }
-.cas .lab small{ display:block; font-size:11.5px; color:var(--ink-soft); }
-.cas .win{ position:absolute; left:24%; right:24%; bottom:12%; height:22%; background:var(--ink); border-radius:999px; display:flex; justify-content:space-between; align-items:center; padding:0 7%; }
-.cas .win i{ width:22%; aspect-ratio:1/1; border-radius:50%; background:var(--g); border:3px dotted var(--ink); }
+.tape{ background:var(--card); border:2px solid var(--ink); padding:14px; display:grid; grid-row:span 4; grid-template-rows:subgrid; row-gap:10px; align-content:start; }
+.tape-actions{ align-self:start; }
+@supports not (grid-template-rows:subgrid){
+  .tape{ display:flex; flex-direction:column; gap:10px; }
+  .tape-info{ flex:1 1 auto; }
+}
+
+/* 卡帶（A 套印立體）：主色殼＋輔色錯位色塊當厚度、內框、五顆螺絲、標籤橫線、梯形卡榫；
+   滑鼠移上浮起，播放時捲軸轉動 */
+.cas{ position:relative; aspect-ratio:1.6/1; background:var(--p); border:2px solid var(--ink); border-radius:10px; padding:8% 8% 0; margin:0 6px 6px 0; box-shadow:6px 6px 0 var(--s); transition:transform .18s ease-out,box-shadow .18s ease-out; }
+.cas::before{ content:""; position:absolute; inset:5px; border:1.5px solid color-mix(in srgb,var(--onp) 22%,transparent); border-radius:7px; pointer-events:none; }
+.cas .lab{ position:relative; z-index:2; height:56%; border-radius:4px; padding:16px 10px 6px; overflow:hidden; background:linear-gradient(var(--s) 0 20%,transparent 20%),repeating-linear-gradient(transparent 0 15px,rgba(22,21,20,.13) 15px 16px),var(--g); }
+.cas .lab p{ margin:0; font-family:var(--font-hand); font-size:16px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cas .lab small{ display:block; font-size:11.5px; color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cas .win{ position:absolute; z-index:3; left:25%; right:25%; top:48%; height:22%; background:var(--ink); border:2px solid var(--g); border-radius:999px; display:flex; justify-content:space-between; align-items:center; padding:0 6%; }
+.cas .win i{ width:24%; aspect-ratio:1/1; border-radius:50%; border:2px solid var(--g); background:radial-gradient(circle,var(--ink) 0 22%,transparent 23%),repeating-conic-gradient(var(--g) 0 30deg,color-mix(in srgb,var(--g) 70%,var(--ink)) 30deg 60deg); }
+.cas .foot{ position:absolute; z-index:1; left:20%; right:20%; bottom:0; height:17%; background:color-mix(in srgb,var(--p),var(--onp) 12%); clip-path:polygon(8% 0,92% 0,100% 100%,0 100%); }
+.cas .foot::before,.cas .foot::after{ content:""; position:absolute; bottom:28%; width:7%; aspect-ratio:1/1; border-radius:50%; background:var(--ink); }
+.cas .foot::before{ left:24%; } .cas .foot::after{ right:24%; }
+.cas .scr{ position:absolute; z-index:2; width:3.2%; aspect-ratio:1/1; border-radius:50%; background:radial-gradient(circle,transparent 40%,var(--g) 42% 60%,transparent 62%),linear-gradient(45deg,transparent 45%,var(--g) 45% 55%,transparent 55%); }
+.cas .s1{ left:3%; top:5%; } .cas .s2{ right:3%; top:5%; } .cas .s3{ left:3%; bottom:6%; } .cas .s4{ right:3%; bottom:6%; } .cas .s5{ left:50%; bottom:5%; margin-left:-1.6%; }
+@media (hover:hover){ .tape:hover .cas{ transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--s); } }
+@keyframes reel{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
+.tape:hover .cas .win i,.tape.playing .cas .win i{ animation:reel 1.6s linear infinite; }
+@media (prefers-reduced-motion:reduce){ .cas{ transition:none; } .tape .cas .win i{ animation:none !important; } }
 .tape-title{ font-size:18px; margin:0; }
-.tape-artist{ font-size:14px; color:var(--ink-soft); margin:0 0 6px; }
-.tape-note{ font-family:var(--font-hand); font-size:16px; line-height:1.55; margin:0 0 10px; }
+.tape-artist{ font-size:14px; color:var(--ink-soft); margin:0; }
+.tape-note{ font-family:var(--font-hand); font-size:16px; line-height:1.55; margin:6px 0 0; }
 .tape-actions{ display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; }
 .play{ font:inherit; font-weight:700; font-size:15px; min-height:42px; padding:0 14px; border:2px solid var(--ink); background:var(--s); color:var(--ons); cursor:pointer; }
 .tape-link{ font-size:14px; }
-.player{ margin-top:12px; }
+.player{ margin-top:2px; }
 .player iframe{ display:block; width:100%; border:0; border-radius:8px; }
 
 /* ============================================================

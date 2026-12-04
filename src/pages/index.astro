@@ -291,12 +291,17 @@ const sidenote = String(hero.sidenote || '').trim();
         {albums.map((a) => (
           <article class="tape reveal">
             <div class="cas" aria-hidden="true">
+              <span class="scr s1"></span><span class="scr s2"></span><span class="scr s3"></span><span class="scr s4"></span>
               <div class="lab"><p>{a.title}</p>{a.artist && <small>{a.artist}</small>}</div>
               <div class="win"><i></i><i></i></div>
+              <div class="foot"></div>
+              <span class="scr s5"></span>
             </div>
-            <h3 class="tape-title">{a.title}</h3>
-            {a.artist && <p class="tape-artist">{a.artist}</p>}
-            {a.note && <p class="tape-note">{a.note}</p>}
+            <div class="tape-info">
+              <h3 class="tape-title">{a.title}</h3>
+              {a.artist && <p class="tape-artist">{a.artist}</p>}
+              {a.note && <p class="tape-note">{a.note}</p>}
+            </div>
             {a.em
               ? <div class="tape-actions">
                   <button type="button" class="play" data-embed={a.em.embed} data-h={a.em.height} data-title={`${a.em.platform}：${a.title}`} aria-label={`播放：${a.title}`}>▶ 播放</button>
