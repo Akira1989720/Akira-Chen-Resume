@@ -259,24 +259,22 @@ details[open] .chev{ transform:rotate(90deg); }
    最近在聽：卡帶架
    ============================================================ */
 .listen-lede{ font-family:var(--font-hand); font-size:18px; margin:-10px 0 18px; }
-/* 卡片等高、各列對齊：卡帶／文字／按鈕／播放器四列用 subgrid 共用列高，
-   標題較長的那張會撐高「文字」那一列，三張的按鈕仍在同一條線上 */
-.shelf{ display:grid; column-gap:18px; row-gap:0; grid-template-rows:auto auto auto auto; }
+/* 卡片等高：同一列的卡片自動拉成一樣高，文字區撐開剩餘空間，
+   所以三張的「播放」按鈕都貼齊卡片底部（不用 subgrid，iOS Safari 才不會算錯列高） */
+.shelf{ display:grid; gap:18px; align-items:stretch; }
 @media (min-width:760px){ .shelf{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media (max-width:759px){
-  .shelf{ grid-auto-flow:column; grid-auto-columns:80%; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; }
+  .shelf{ grid-auto-flow:column; grid-auto-columns:80%; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; padding:0 0 10px; }
   .tape{ scroll-snap-align:start; }
 }
-.tape{ background:var(--card); border:2px solid var(--ink); padding:14px; display:grid; grid-row:span 4; grid-template-rows:subgrid; grid-template-columns:minmax(0,1fr); min-width:0; row-gap:10px; align-content:start; }
-.tape-actions{ align-self:start; }
-@supports not (grid-template-rows:subgrid){
-  .tape{ display:flex; flex-direction:column; gap:10px; }
-  .tape-info{ flex:1 1 auto; }
-}
+.tape{ background:var(--card); border:2px solid var(--ink); padding:14px; display:flex; flex-direction:column; gap:10px; min-width:0; }
+.tape-info{ flex:1 1 auto; }
+/* 某一卷打開播放器時，其他卡片不跟著拉長（避免一大片空白） */
+.shelf:has(.tape.playing){ align-items:start; }
 
 /* 卡帶（A 套印立體）：主色殼＋輔色錯位色塊當厚度、內框、五顆螺絲、標籤橫線、梯形卡榫；
    滑鼠移上浮起，播放時捲軸轉動 */
-.cas{ position:relative; aspect-ratio:1.6/1; background:var(--p); border:2px solid var(--ink); border-radius:10px; padding:8% 8% 0; margin:0 6px 6px 0; box-shadow:6px 6px 0 var(--s); transition:transform .18s ease-out,box-shadow .18s ease-out; }
+.cas{ position:relative; flex:none; min-width:0; aspect-ratio:1.6/1; background:var(--p); border:2px solid var(--ink); border-radius:10px; padding:8% 8% 0; margin:0 6px 6px 0; box-shadow:6px 6px 0 var(--s); transition:transform .18s ease-out,box-shadow .18s ease-out; }
 .cas::before{ content:""; position:absolute; inset:5px; border:1.5px solid color-mix(in srgb,var(--onp) 22%,transparent); border-radius:7px; pointer-events:none; }
 .cas .lab{ position:relative; z-index:2; height:56%; border-radius:4px; padding:16px 10px 6px; overflow:hidden; background:linear-gradient(var(--s) 0 20%,transparent 20%),repeating-linear-gradient(transparent 0 15px,rgba(22,21,20,.13) 15px 16px),var(--g); }
 .cas .lab p{ margin:0; font-family:var(--font-hand); font-size:16px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
