@@ -21,7 +21,7 @@ const ogImage = new URL(seo.ogImage, base).href;
 
   <!-- .reveal 的進場動畫以 opacity:0 起始。這行同步標記 <html class="js">，
        CSS 只在有 js 時才隱藏，確保 JS 被阻擋時內容仍完整可見。 -->
-  <script is:inline>document.documentElement.classList.add('js');</script>
+  <script is:inline>document.documentElement.classList.add('js');document.documentElement.dataset.reveal=['fade','wipe','spot'][Date.now()%3];</script>
   <title>{seo.title}</title>
   <meta name="description" content={seo.description} />
   <meta name="author" content="陳家輝 Chia-Huei Chen" />
