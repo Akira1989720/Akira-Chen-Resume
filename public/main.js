@@ -49,16 +49,16 @@ runSafely("reveal", function () {
 
   var ro = new IntersectionObserver(
     function (entries) {
-      // 同一批進畫面的元素依序出現（每個間隔 70ms，最多 0.5 秒），有陸續集結的感覺
+      // 同一批進畫面的元素依序出現（每個間隔 110ms，最多 0.8 秒），有陸續集結的感覺
       var k = 0;
       entries.forEach(function (en) {
         if (en.isIntersecting) {
           var el = en.target;
-          el.style.transitionDelay = Math.min(k * 0.07, 0.5) + "s";
+          el.style.transitionDelay = Math.min(k * 0.11, 0.8) + "s";
           k++;
           el.classList.add("in");
           ro.unobserve(el);
-          window.setTimeout(function () { el.style.transitionDelay = ""; }, 900);
+          window.setTimeout(function () { el.style.transitionDelay = ""; }, 1600);
         }
       });
     },
@@ -331,7 +331,7 @@ runSafely("call-me", function () {
           window.setTimeout(function () {
             sec.classList.add("lit");
             lede.classList.add("ring");
-          }, i * 140 + 200);
+          }, i * 200 + 500);
         } else {
           lede.classList.add("ring");
         }
