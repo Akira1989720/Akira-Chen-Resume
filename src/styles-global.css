@@ -106,8 +106,8 @@ section{ padding-block:calc(var(--gap) * .6); }
 }
 /* 唱片標籤：半主色半輔色，轉動時才看得出在動 */
 .disc::after{ content:""; position:absolute; inset:30%; border-radius:50%; background:radial-gradient(circle,var(--g) 0 10%,transparent 11%),conic-gradient(var(--s) 0 25%,var(--p) 0 50%,var(--s) 0 75%,var(--p) 0); }
-/* 1B：打開網頁時從照片後轉著滑出，之後轉動（4 秒一圈）；唱片上三道反光與四格標籤讓轉動看得出來 */
-.js .disc{ animation:disc-in 1.1s cubic-bezier(.22,.61,.36,1) .2s both, disc-spin 4s linear 1.3s infinite; }
+/* 1B：打開網頁時從照片後轉著滑出，之後轉動（8 秒一圈）；唱片上三道反光與四格標籤讓轉動看得出來 */
+.js .disc{ animation:disc-in 1.1s cubic-bezier(.22,.61,.36,1) .2s both, disc-spin 8s linear 1.3s infinite; }
 @keyframes disc-in{ from{ transform:translateX(-40%) rotate(-220deg); } to{ transform:translateX(0) rotate(0deg); } }
 @keyframes disc-spin{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
 .hero-ph{ position:relative; z-index:1; isolation:isolate; margin:0; background:var(--p); }

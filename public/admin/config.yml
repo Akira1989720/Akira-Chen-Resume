@@ -90,7 +90,7 @@ collections:
             widget: "select"
             default: "廟埕"
             options: ["廟埕", "媽祖繞境", "藍染布", "海港", "稻田", "茶園", "古厝", "鐵道便當", "柿子季", "夜市", "鳳梨田", "延續現行"]
-            hint: "先選一組配色。下面三個色盤留空就用這組；填了某一格，就只換掉那一個顏色。字的黑白會自動判斷。"
+            hint: "先選一組配色。下面三個色盤留空就用這組；填了某一格，就只換掉那一個顏色。字的黑白會自動判斷。右側「即時預覽」會馬上顯示效果，也列出全部 12 組配色。"
           - { label: "主色（選填，覆蓋）", name: "primary", widget: "color", required: false, allowInput: true, hint: "用在照片網點、印章、路線圖、聯絡區色塊。" }
           - { label: "輔色（選填，覆蓋）", name: "secondary", widget: "color", required: false, allowInput: true, hint: "用在名字底色、貼紙、數字螢光筆。" }
           - { label: "紙色（選填，覆蓋）", name: "paper", widget: "color", required: false, allowInput: true, hint: "整頁底色，請選很淺的顏色；太深時會自動退回配色預設紙色。" }
