@@ -180,12 +180,14 @@ section{ padding-block:calc(var(--gap) * .6); }
 .duo .orig{ position:absolute; inset:0; z-index:2; width:100%; height:100%; object-fit:cover; opacity:0; pointer-events:none; }
 .hero-ph.duo .orig{ object-position:center 22%; }
 .yt-facade .yt-play{ z-index:4; }
-[data-reveal="fade"] .duo .orig{ transition:opacity .5s ease; }
+[data-reveal="fade"] .duo .orig{ transition:opacity .9s cubic-bezier(.22,.61,.36,1); }
 [data-reveal="fade"] .duo.on .orig{ opacity:1; }
-[data-reveal="wipe"] .duo .orig{ opacity:1; clip-path:inset(100% 0 0 0); transition:clip-path .7s cubic-bezier(.65,0,.35,1); }
+[data-reveal="wipe"] .duo .orig{ opacity:1; clip-path:inset(100% 0 0 0); transition:clip-path 1.1s cubic-bezier(.45,0,.25,1); }
 [data-reveal="wipe"] .duo.on .orig{ clip-path:inset(0 0 0 0); }
-[data-reveal="spot"] .duo .orig{ opacity:1; -webkit-mask:radial-gradient(circle var(--r,0px) at var(--x,50%) var(--y,50%),#000 97%,transparent 100%); mask:radial-gradient(circle var(--r,0px) at var(--x,50%) var(--y,50%),#000 97%,transparent 100%); }
-@media (prefers-reduced-motion:reduce){ .duo .orig{ transition:none !important; } }
+@property --r{ syntax:'<length>'; inherits:true; initial-value:0px; }
+[data-reveal="spot"] .duo{ transition:--r .8s cubic-bezier(.22,.61,.36,1); }
+[data-reveal="spot"] .duo .orig{ opacity:1; -webkit-mask:radial-gradient(circle var(--r,0px) at var(--x,50%) var(--y,50%),#000 70%,transparent 100%); mask:radial-gradient(circle var(--r,0px) at var(--x,50%) var(--y,50%),#000 70%,transparent 100%); }
+@media (prefers-reduced-motion:reduce){ .duo,.duo .orig{ transition:none !important; } }
 .proj-media.ph{ display:grid; place-items:center; }
 .ph-label{ font-size:13px; color:var(--ink-soft); text-align:center; }
 .ph-label b{ display:block; }
@@ -265,7 +267,7 @@ details[open] .chev{ transform:rotate(90deg); }
   .shelf{ grid-auto-flow:column; grid-auto-columns:80%; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; }
   .tape{ scroll-snap-align:start; }
 }
-.tape{ background:var(--card); border:2px solid var(--ink); padding:14px; display:grid; grid-row:span 4; grid-template-rows:subgrid; row-gap:10px; align-content:start; }
+.tape{ background:var(--card); border:2px solid var(--ink); padding:14px; display:grid; grid-row:span 4; grid-template-rows:subgrid; grid-template-columns:minmax(0,1fr); min-width:0; row-gap:10px; align-content:start; }
 .tape-actions{ align-self:start; }
 @supports not (grid-template-rows:subgrid){
   .tape{ display:flex; flex-direction:column; gap:10px; }
@@ -346,20 +348,20 @@ details[open] .chev{ transform:rotate(90deg); }
 /* Call me maybe：進畫面時一個字一個字蓋上，接著像電話響一樣抖動，之後每 6 秒再響一次；Email 跟著畫上螢光筆 */
 .contact-lede .w{ display:inline-block; }
 .js .callme .w{ opacity:0; transform:translateY(-14px) rotate(-6deg) scale(1.3); }
-.js .callme.in .w{ animation:word-in .3s cubic-bezier(.3,1.5,.5,1) forwards; animation-delay:calc(var(--i) * .14s); }
+.js .callme.in .w{ animation:word-in .6s cubic-bezier(.22,.61,.36,1) forwards; animation-delay:calc(var(--i) * .2s); }
 .js .callme{ display:inline-block; transform-origin:30% 80%; }
 .js .callme.ring{ animation:ring 6s ease-in-out infinite; }
 @keyframes word-in{ to{ opacity:1; transform:none; } }
 @keyframes ring{ 0%,8%,100%{ transform:none; } 1%,3%,5%{ transform:rotate(-3deg); } 2%,4%,6%{ transform:rotate(3deg); } }
-#contact .contact-item:first-child a{ text-decoration:none; background:linear-gradient(var(--s),var(--s)) 0 100%/100% 5px no-repeat; padding-bottom:4px; transition:background-size .6s cubic-bezier(.22,.61,.36,1); }
+#contact .contact-item:first-child a{ text-decoration:none; background:linear-gradient(var(--s),var(--s)) 0 100%/100% 5px no-repeat; padding-bottom:4px; transition:background-size 1s cubic-bezier(.22,.61,.36,1); }
 .js #contact .contact-item:first-child a{ background-size:0% 5px; }
 .js #contact.lit .contact-item:first-child a{ background-size:100% 5px; }
 /* 關注方向標籤：Call me maybe 落定後依序彈出；之後每次「電話響」時跟著由左到右跳一下；滑鼠移上浮起 */
 #contact .focus-areas .chip{ transition:translate .16s ease-out,box-shadow .16s ease-out; }
 #contact .focus-areas .chip:hover{ translate:-2px -2px; box-shadow:3px 3px 0 var(--ink); }
 .js #contact .focus-areas .chip{ opacity:0; transform:translateY(12px) scale(.85); }
-.js #contact.lit .focus-areas .chip{ animation:chip-in .3s cubic-bezier(.3,1.5,.5,1) calc(.15s + var(--i) * .09s) forwards; }
-.js #contact.lit .callme.ring ~ .focus-areas .chip{ animation:chip-in .3s cubic-bezier(.3,1.5,.5,1) calc(.15s + var(--i) * .09s) forwards, chip-hop 6s ease-in-out calc(.5s + var(--i) * .09s) infinite; }
+.js #contact.lit .focus-areas .chip{ animation:chip-in .6s cubic-bezier(.22,.61,.36,1) calc(.25s + var(--i) * .12s) forwards; }
+.js #contact.lit .callme.ring ~ .focus-areas .chip{ animation:chip-in .6s cubic-bezier(.22,.61,.36,1) calc(.25s + var(--i) * .12s) forwards, chip-hop 6s ease-in-out calc(.9s + var(--i) * .12s) infinite; }
 @keyframes chip-in{ to{ opacity:1; transform:none; } }
 @keyframes chip-hop{ 0%,6%,100%{ transform:none; } 3%{ transform:translateY(-7px); background:var(--g); } }
 @media (prefers-reduced-motion:reduce){
@@ -389,7 +391,7 @@ footer{ background:var(--ink); color:var(--g); }
    Reveal 動畫（沿用：只在 <html class="js"> 時隱藏起始）
    ============================================================ */
 /* 4C 貼上紙面：微歪著落下再貼平，0.25 秒；同一批依序出現（main.js 設延遲），有陸續集結的感覺 */
-.js .reveal{ opacity:0; transform:translateY(-10px) rotate(-1.5deg) scale(1.03); transition:opacity .25s ease-out,transform .25s cubic-bezier(.3,1.4,.5,1); }
+.js .reveal{ opacity:0; transform:translateY(-10px) rotate(-1.5deg) scale(1.03); transition:opacity .6s ease-out,transform .7s cubic-bezier(.22,.61,.36,1); }
 .js .reveal.in{ opacity:1; transform:none; }
 @media (scripting:none){ .js .reveal{ opacity:1; transform:none; transition:none; } }
 @media (prefers-reduced-motion:reduce){ .js .reveal{ opacity:1; transform:none; transition:none; } }
