@@ -333,7 +333,16 @@ details[open] .chev{ transform:rotate(90deg); }
 #contact .contact-item:first-child a{ text-decoration:none; background:linear-gradient(var(--s),var(--s)) 0 100%/100% 5px no-repeat; padding-bottom:4px; transition:background-size .6s cubic-bezier(.22,.61,.36,1); }
 .js #contact .contact-item:first-child a{ background-size:0% 5px; }
 .js #contact.lit .contact-item:first-child a{ background-size:100% 5px; }
+/* 關注方向標籤：Call me maybe 落定後依序彈出；之後每次「電話響」時跟著由左到右跳一下；滑鼠移上浮起 */
+#contact .focus-areas .chip{ transition:translate .16s ease-out,box-shadow .16s ease-out; }
+#contact .focus-areas .chip:hover{ translate:-2px -2px; box-shadow:3px 3px 0 var(--ink); }
+.js #contact .focus-areas .chip{ opacity:0; transform:translateY(12px) scale(.85); }
+.js #contact.lit .focus-areas .chip{ animation:chip-in .3s cubic-bezier(.3,1.5,.5,1) calc(.15s + var(--i) * .09s) forwards; }
+.js #contact.lit .callme.ring ~ .focus-areas .chip{ animation:chip-in .3s cubic-bezier(.3,1.5,.5,1) calc(.15s + var(--i) * .09s) forwards, chip-hop 6s ease-in-out calc(.5s + var(--i) * .09s) infinite; }
+@keyframes chip-in{ to{ opacity:1; transform:none; } }
+@keyframes chip-hop{ 0%,6%,100%{ transform:none; } 3%{ transform:translateY(-7px); background:var(--g); } }
 @media (prefers-reduced-motion:reduce){
+  .js #contact .focus-areas .chip{ opacity:1; transform:none; animation:none !important; }
   .js .callme .w{ opacity:1; transform:none; animation:none !important; }
   .js .callme.ring{ animation:none; }
   .js .disc{ animation:none; }

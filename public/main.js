@@ -330,7 +330,7 @@ runSafely("call-me", function () {
           window.setTimeout(function () {
             sec.classList.add("lit");
             lede.classList.add("ring");
-          }, i * 140 + 350);
+          }, i * 140 + 200);
         } else {
           lede.classList.add("ring");
         }
@@ -338,7 +338,8 @@ runSafely("call-me", function () {
         lede.classList.remove("ring");
       }
     });
-  }, { threshold: 0.35 });
-  io.observe(lede);
+  }, { threshold: 0.25 });
+  // 觀察整個聯絡區（不只標題），從任何位置捲進來都會觸發，標籤不會卡在隱藏狀態
+  io.observe(sec);
   window.addEventListener("beforeprint", function () { lede.classList.add("in"); sec.classList.add("lit"); });
 });

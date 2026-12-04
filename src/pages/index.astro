@@ -336,7 +336,7 @@ const sidenote = String(hero.sidenote || '').trim();
         </span></div>
       </div>
       <div class="focus-areas" aria-label="關注的機會方向">
-        {contact.focus.map((f) => <span class="chip">{f}</span>)}
+        {contact.focus.map((f, i) => <span class="chip" style={`--i:${i}`}>{f}</span>)}
       </div>
     </div>
   </section>
