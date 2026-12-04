@@ -98,6 +98,20 @@ section{ padding-block:calc(var(--gap) * .6); }
 .vname-zh{ position:relative; z-index:1; }
 .vname-en{ display:block; font-family:var(--font-body); font-size:12px; font-weight:700; letter-spacing:.32em; margin-right:8px; position:relative; z-index:1; }
 .phw{ position:relative; }
+/* 首屏「期待」小卡：照片下方，小地圖＋地點／其他／工作類型，點了跳到聯絡區的求職卡 */
+.want-card{ grid-column:1 / -1; display:flex; gap:14px; align-items:center; margin-top:18px; padding:12px 16px 12px 12px; background:var(--card); border:1.5px dashed var(--ink); color:var(--ink); text-decoration:none; transform:rotate(-.6deg); }
+.want-card:hover{ border-style:solid; }
+.want-map{ width:48px; height:auto; flex:none; }
+.want-map path{ fill:color-mix(in srgb,var(--ink) 14%,var(--card)); }
+.want-map path.on{ fill:color-mix(in srgb,var(--s) 70%,var(--card)); }
+.want-map circle{ fill:var(--pc); }
+.want-txt{ display:flex; flex-direction:column; gap:2px; font-size:14.5px; line-height:1.55; min-width:0; }
+.want-txt b{ font-size:13px; letter-spacing:.08em; }
+.want-cities{ font-weight:700; }
+.want-cities .nw{ white-space:nowrap; }
+/* 桌面：放在照片正下方（直排名字右側），往右延伸到黑膠下方，左右兩欄高度差不多 */
+@media (min-width:900px){ .hero-pic .vname{ grid-row:span 2; } .want-card{ grid-column:2; width:calc(100% + 90px); margin-top:8px; } }
+.want-more{ color:var(--ink-soft); }
 .disc{
   position:absolute; top:8%; right:-34%; width:82%; aspect-ratio:1/1; border-radius:50%; z-index:0;
   background:radial-gradient(circle,transparent 0 20%,var(--ink) 20.5% 22%,transparent 22.5%),
@@ -123,6 +137,7 @@ section{ padding-block:calc(var(--gap) * .6); }
 .posen{ font-size:13px; letter-spacing:.04em; color:var(--ink-soft); margin:0 0 8px; }
 .now{ font-size:15px; margin:0 0 6px; }
 .now b{ margin-right:10px; }
+.sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 .intro{ margin:0; }
 
 .learn{ display:inline-block; max-width:100%; margin:20px 0 4px; background:var(--card); border:2px solid var(--ink); padding:10px 16px; transform:rotate(-1.2deg); position:relative; }
@@ -370,6 +385,39 @@ details[open] .chev{ transform:rotate(90deg); }
   .js #contact .contact-item:first-child a{ background-size:100% 5px; transition:none; }
 }
 .contact-sub{ max-width:40em; margin:0 0 24px; white-space:pre-line; }
+/* 求職卡：像刊物報名表，左邊地圖蓋上可工作地點的金色圓章，右邊勾選框（只是呈現，不能點） */
+.jobcard{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); border:1.5px solid var(--s); background:color-mix(in srgb,var(--onp) 5%,var(--p)); margin:0 0 30px; max-width:980px; }
+.jc-map{ border-right:1.5px dashed color-mix(in srgb,var(--s) 60%,transparent); padding:18px; display:flex; align-items:center; justify-content:center; }
+.jc-map svg{ width:100%; height:auto; max-height:440px; display:block; }
+.jobcard .cty{ fill:color-mix(in srgb,var(--onp) 12%,var(--p)); stroke:color-mix(in srgb,var(--onp) 32%,var(--p)); stroke-width:.8; }
+.jobcard .cty.on{ fill:color-mix(in srgb,var(--s) 38%,var(--p)); stroke:var(--s); }
+.jobcard .pin circle{ fill:var(--s); stroke:var(--p); stroke-width:2; }
+.jobcard .pin text{ font-family:var(--font-hand); font-size:20px; fill:var(--onp); paint-order:stroke; stroke:var(--p); stroke-width:4px; }
+.jc-form{ padding:22px clamp(18px,3vw,32px); display:flex; flex-direction:column; justify-content:center; gap:28px; }
+.jc-form h3{ font-family:var(--font-body); font-size:15px; font-weight:800; margin:0 0 10px; color:var(--s); }
+.jc-cities{ display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
+.jc-cities li{ border:1.5px solid var(--s); color:var(--s); font-weight:700; padding:2px 12px; font-size:15px; }
+.jc-boxes{ display:flex; flex-wrap:wrap; gap:10px 22px; margin:0; padding:0; list-style:none; }
+.jc-boxes li{ display:flex; align-items:center; gap:10px; font-size:17px; min-height:36px; opacity:.5; }
+.jc-boxes li.on{ opacity:1; }
+.jc-boxes i{ width:24px; height:24px; border:2px solid var(--onp); display:grid; place-items:center; flex:none; font-style:normal; }
+.jc-boxes li.on i{ background:var(--s); border-color:var(--s); }
+.jc-boxes li.on i::after{ content:"✓"; color:var(--ons); font-weight:900; font-size:17px; line-height:1; }
+.jc-boxes small{ font-family:var(--font-hand); font-size:14px; opacity:.85; }
+/* 圓章：卡片進畫面後依序蓋上 */
+.js .jobcard .pin{ opacity:0; transform-box:fill-box; transform-origin:center; transform:scale(1.8); }
+.js .jobcard.in .pin{ animation:stamp .5s cubic-bezier(.22,.61,.36,1) calc(.5s + var(--i) * .12s) forwards; }
+@keyframes stamp{ to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion:reduce){ .js .jobcard .pin{ opacity:1; transform:none; animation:none !important; } }
+@media (max-width:820px){
+  .jobcard{ grid-template-columns:minmax(0,1fr); }
+  .jc-map{ border-right:0; border-bottom:1.5px dashed color-mix(in srgb,var(--s) 60%,transparent); padding:14px; }
+  .jc-map svg{ width:62%; max-height:340px; }
+  /* 地圖縮小後字太小，只留圓章（放大一點），城市名看下方標籤 */
+  .jobcard .pin text{ display:none; }
+  .jobcard .pin circle{ r:13px; }
+  .jc-form{ gap:20px; padding:18px; }
+}
 .contact-list{ display:grid; gap:10px; margin-bottom:22px; }
 .contact-item{ display:flex; gap:16px; flex-wrap:wrap; }
 .contact-item .k{ min-width:6em; font-weight:700; }
