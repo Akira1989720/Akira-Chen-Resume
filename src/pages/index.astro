@@ -18,7 +18,6 @@ import contact from '../data/contact.json';
 import { ICONS, iconKey } from '../lib/social-icons.js';
 import { VIEWBOX, ORDER, PATHS, CENTS, LABEL_OFFSET, shortName } from '../lib/taiwan-map.js';
 import music from '../data/music.json';
-import sectionsData from '../data/sections.json';
 const { hero, about, footer, brandZh, brandEn } = site;
 
 /* 首屏：名字（後台「姓名」，空白時退回品牌中文） */
@@ -41,9 +40,13 @@ const learning = hero.learning && hero.learning.text ? hero.learning : null;
 /* 最近在聽：沒有填任何專輯時整區不顯示 */
 const albums = (music.items || []).filter((a) => a && a.title).slice(0, 3).map((a) => ({ ...a, em: musicEmbed(a.url) }));
 const sidenote = String(hero.sidenote || '').trim();
-/* 區塊顯示（後台「區塊顯示」頁）：勾選＝隱藏。沒設定的區塊一律顯示。
+/* 區塊顯示：各區塊後台編輯頁最上面的「隱藏此區塊」勾選＝隱藏，沒設定一律顯示。
    隱藏的區塊不輸出到網頁，導覽列與首屏指向它的按鈕也一併收起。 */
-const hidden = (sectionsData && sectionsData.hide) || {};
+const hidden = {
+  projects: projectsData.hidden, capabilities: capabilitiesData.hidden, experience: experienceData.hidden,
+  about: about && about.hidden, skills: skills.hidden, more: moreData.hidden,
+  education: educationData.hidden, listening: music.hidden, contact: contact.hidden,
+};
 const show = (id) => !hidden[id];
 const NAV = [
   ['projects', '專案'], ['capabilities', '能力'], ['experience', '經歷'],

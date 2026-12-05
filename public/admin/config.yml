@@ -16,27 +16,6 @@ collections:
     editor:
       preview: false
     files:
-      # ---------- 區塊顯示（勾選＝隱藏）----------
-      - name: "sections"
-        label: "區塊顯示（勾選＝隱藏）"
-        file: "src/data/sections.json"
-        fields:
-          - label: "要隱藏的區塊"
-            name: "hide"
-            widget: "object"
-            collapsed: false
-            hint: "勾選的區塊不會出現在網站上，導覽列連結與首屏指向它的按鈕也會一起收起。內容不會被刪除，取消勾選就恢復。首屏與頁尾固定顯示。"
-            fields:
-              - { label: "隱藏「精選專案」", name: "projects", widget: "boolean", default: false, required: false, hint: "首屏「查看精選專案」按鈕會一起收起。" }
-              - { label: "隱藏「我能解決的問題」", name: "capabilities", widget: "boolean", default: false, required: false }
-              - { label: "隱藏「工作經歷」", name: "experience", widget: "boolean", default: false, required: false, hint: "首屏「現職」一行仍會照常顯示。" }
-              - { label: "隱藏「關於」", name: "about", widget: "boolean", default: false, required: false }
-              - { label: "隱藏「技能與工具」", name: "skills", widget: "boolean", default: false, required: false }
-              - { label: "隱藏「更多經歷」", name: "more", widget: "boolean", default: false, required: false }
-              - { label: "隱藏「教育與培訓」", name: "education", widget: "boolean", default: false, required: false }
-              - { label: "隱藏「最近在聽」", name: "listening", widget: "boolean", default: false, required: false }
-              - { label: "隱藏「聯絡」", name: "contact", widget: "boolean", default: false, required: false, hint: "⚠️ 聯絡區是雇主找到你的主要出口，不建議隱藏。隱藏時首屏「馬上發信」按鈕會收起，「期待」小卡改為不可點。" }
-
       # ---------- 首頁與基本 ----------
       - name: "site"
         label: "首頁・關於・頁尾・SEO"
@@ -90,6 +69,7 @@ collections:
             name: "about"
             widget: "object"
             fields:
+              - { label: "隱藏此區塊（勾選＝前台不顯示）", name: "hidden", widget: "boolean", default: false, required: false, hint: "勾選後「關於」不會出現在網站上，導覽列連結也一起收起；內容不會刪除，取消勾選就恢復。" }
               - { label: "第一段（可用 **粗體**）", name: "lede", widget: "text" }
               - { label: "第二段", name: "para2", widget: "text" }
               - { label: "職涯脈絡（每格一項）", name: "path", widget: "list", field: { label: "項目", name: "item", widget: "string" } }
@@ -106,6 +86,7 @@ collections:
         label: "最近在聽"
         file: "src/data/music.json"
         fields:
+          - { label: "隱藏此區塊（勾選＝前台不顯示）", name: "hidden", widget: "boolean", default: false, required: false, hint: "勾選後「最近在聽」不會出現在網站上，導覽列連結也一起收起；內容不會刪除，取消勾選就恢復。" }
           - { label: "區塊標題", name: "heading", widget: "string", default: "最近在聽" }
           - { label: "開場白（選填，手寫字）", name: "lede", widget: "string", required: false }
           - label: "專輯（最多 3 張；一張都沒有時整區不顯示）"
@@ -125,6 +106,7 @@ collections:
         label: "核心能力"
         file: "src/data/capabilities.json"
         fields:
+          - { label: "隱藏此區塊（勾選＝前台不顯示）", name: "hidden", widget: "boolean", default: false, required: false, hint: "勾選後「我能解決的問題」不會出現在網站上，導覽列連結也一起收起；內容不會刪除，取消勾選就恢復。" }
           - label: "能力清單"
             name: "items"
             widget: "list"
@@ -138,6 +120,7 @@ collections:
         label: "精選專案"
         file: "src/data/projects.json"
         fields:
+          - { label: "隱藏此區塊（勾選＝前台不顯示）", name: "hidden", widget: "boolean", default: false, required: false, hint: "勾選後「精選專案」不會出現在網站上，導覽列連結也一起收起；內容不會刪除，取消勾選就恢復。首屏「查看精選專案」按鈕會一起收起。" }
           - label: "專案清單"
             name: "items"
             widget: "list"
@@ -174,6 +157,7 @@ collections:
         label: "更多經歷"
         file: "src/data/more.json"
         fields:
+          - { label: "隱藏此區塊（勾選＝前台不顯示）", name: "hidden", widget: "boolean", default: false, required: false, hint: "勾選後「更多經歷」不會出現在網站上，導覽列連結也一起收起；內容不會刪除，取消勾選就恢復。" }
           - label: "經歷清單"
             name: "items"
             widget: "list"
@@ -190,6 +174,7 @@ collections:
         label: "工作經歷（時間軸）"
         file: "src/data/experience.json"
         fields:
+          - { label: "隱藏此區塊（勾選＝前台不顯示）", name: "hidden", widget: "boolean", default: false, required: false, hint: "勾選後「工作經歷」不會出現在網站上，導覽列連結也一起收起；內容不會刪除，取消勾選就恢復。首屏「現職」一行仍會照常顯示。" }
           - label: "經歷清單"
             name: "items"
             widget: "list"
@@ -204,6 +189,7 @@ collections:
         label: "技能與工具"
         file: "src/data/skills.json"
         fields:
+          - { label: "隱藏此區塊（勾選＝前台不顯示）", name: "hidden", widget: "boolean", default: false, required: false, hint: "勾選後「技能與工具」不會出現在網站上，導覽列連結也一起收起；內容不會刪除，取消勾選就恢復。" }
           - label: "一般技能組"
             name: "groups"
             widget: "list"
@@ -231,6 +217,7 @@ collections:
         label: "教育與培訓"
         file: "src/data/education.json"
         fields:
+          - { label: "隱藏此區塊（勾選＝前台不顯示）", name: "hidden", widget: "boolean", default: false, required: false, hint: "勾選後「教育與培訓」不會出現在網站上，導覽列連結也一起收起；內容不會刪除，取消勾選就恢復。" }
           - label: "清單"
             name: "items"
             widget: "list"
@@ -244,6 +231,7 @@ collections:
         label: "聯絡"
         file: "src/data/contact.json"
         fields:
+          - { label: "隱藏此區塊（勾選＝前台不顯示）", name: "hidden", widget: "boolean", default: false, required: false, hint: "勾選後「聯絡」不會出現在網站上，導覽列連結也一起收起；內容不會刪除，取消勾選就恢復。⚠️ 聯絡區是雇主找到你的主要出口，不建議隱藏。隱藏時首屏「馬上發信」按鈕會收起，「期待」小卡改為不可點。" }
           - { label: "邀請語", name: "lede", widget: "text", hint: "要換行的地方直接按 Enter。請勿用空白鍵排版。" }
           - { label: "補充說明", name: "sub", widget: "text" }
           - { label: "Email", name: "email", widget: "string" }
