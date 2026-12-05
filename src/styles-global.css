@@ -84,7 +84,9 @@ section{ padding-block:calc(var(--gap) * .6); }
 .nav-inner{ max-width:var(--maxw); margin-inline:auto; padding:14px var(--pad); display:flex; align-items:center; justify-content:space-between; gap:16px; }
 .nav.is-compact .nav-inner{ padding-block:8px; }
 .brand{ font-family:var(--font-display); font-weight:900; font-size:19px; color:var(--ink); text-decoration:none; white-space:nowrap; }
-.brand .en{ font-family:var(--font-body); font-weight:700; font-size:11px; letter-spacing:.24em; margin-left:10px; }
+.brand .bn{ font-family:var(--font-body); font-weight:800; font-size:15px; letter-spacing:.2em; }
+.brand .bt{ font-family:var(--font-body); font-weight:500; font-size:12px; letter-spacing:.14em; color:var(--ink-soft); }
+.brand .bar{ margin:0 .5em; color:var(--ink-soft); }
 .nav-links{ display:flex; gap:2px; }
 .navlink{ font-weight:600; font-size:15px; color:var(--ink); text-decoration:none; padding:8px 12px; position:relative; }
 .navlink:hover{ background:color-mix(in srgb,var(--s) 45%,transparent); }
@@ -93,7 +95,7 @@ section{ padding-block:calc(var(--gap) * .6); }
 .nav-en{ position:absolute; top:100%; left:50%; margin-top:4px; transform:translate(-50%,-4px); font-family:var(--font-body); font-weight:700; font-size:10px; line-height:1; letter-spacing:.2em; text-transform:uppercase; white-space:nowrap; color:var(--ink); background:var(--g); border:1px solid var(--ink); padding:4px 6px 4px 8px; opacity:0; pointer-events:none; transition:opacity .5s ease-out,transform .6s cubic-bezier(.22,.61,.36,1); }
 .navlink:hover .nav-en,.navlink:focus-visible .nav-en{ opacity:1; transform:translate(-50%,0); }
 @media (prefers-reduced-motion:reduce){ .nav-en{ transition:none; transform:translate(-50%,0); } }
-.nav-toggle{ display:none; background:none; border:1.5px solid var(--ink); padding:6px 12px; font:inherit; font-size:14px; cursor:pointer; color:var(--ink); }
+.nav-toggle{ white-space:nowrap; display:none; background:none; border:1.5px solid var(--ink); padding:6px 12px; font:inherit; font-size:14px; cursor:pointer; color:var(--ink); }
 
 /* ============================================================
    Hero：名字＋一句話 → 定位 → 現職 → 證據 → 行動
@@ -472,8 +474,10 @@ footer{ background:var(--ink); color:var(--g); }
   .nav-links.open{ display:flex; }
   .navlink{ padding:12px 4px; border-bottom:1px solid var(--line); }
   .nav-en{ position:static; display:inline-block; margin:0 0 0 12px; transform:none; opacity:.55; border:0; background:none; padding:0; vertical-align:.1em; transition:none; }
-  .brand .en{ display:none; }
+  .brand .bn{ font-size:14px; letter-spacing:.14em; }
+  .brand .bt{ font-size:11px; letter-spacing:.08em; }
 }
+@media (max-width:380px){ .brand .bt{ display:none; } }
 @media (max-width:520px){
   body{ font-size:16px; }
   .hero-pic{ padding-right:22%; }

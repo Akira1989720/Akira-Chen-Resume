@@ -30,6 +30,7 @@ collections:
               - { label: "分享圖 OG image", name: "ogImage", widget: "image", required: false }
           - { label: "品牌中文", name: "brandZh", widget: "string" }
           - { label: "品牌英文", name: "brandEn", widget: "string" }
+          - { label: "左上角標示（英文名後面的小字）", name: "brandTag", widget: "string", required: false, hint: "顯示成「AKIRA CHEN｜這裡的字」，留空則只顯示英文名。" }
           - label: "Hero 首屏"
             name: "hero"
             widget: "object"
