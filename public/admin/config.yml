@@ -80,6 +80,21 @@ collections:
               - { label: "主題句", name: "motto", widget: "string" }
               - { label: "版權", name: "copyright", widget: "string" }
               - { label: "保密說明", name: "note", widget: "text" }
+          - label: "大標英文（滑鼠移到大標上時顯示，手機常駐小字）"
+            name: "headingsEn"
+            widget: "object"
+            required: false
+            collapsed: true
+            hint: "留空的區塊就不顯示英文。「最近在聽」的標題在它自己的分類修改。"
+            fields:
+              - { label: "精選專案", name: "projects", widget: "string", required: false }
+              - { label: "我能解決的問題", name: "capabilities", widget: "string", required: false }
+              - { label: "工作經歷", name: "experience", widget: "string", required: false }
+              - { label: "關於", name: "about", widget: "string", required: false }
+              - { label: "技能與工具", name: "skills", widget: "string", required: false }
+              - { label: "更多經歷", name: "more", widget: "string", required: false }
+              - { label: "教育與培訓", name: "education", widget: "string", required: false }
+              - { label: "聯絡", name: "contact", widget: "string", required: false }
 
       # ---------- 最近在聽 ----------
       - name: "music"

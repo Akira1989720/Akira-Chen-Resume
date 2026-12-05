@@ -58,6 +58,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{ outline:3px solid va
 h1,h2,h3{ font-family:var(--font-display); font-weight:900; line-height:1.3; }
 section{ padding-block:calc(var(--gap) * .6); }
 .sec{ font-size:clamp(26px,3.6vw,36px); margin:0 0 24px; }
+/* 大標英文：電腦滑過時在旁邊淡入；觸控裝置沒有滑過，改成標題下方常駐小字 */
+.sec-en{ display:inline-block; margin-left:.9em; vertical-align:.32em; font-family:var(--font-body); font-weight:700; font-size:12px; line-height:1.4; letter-spacing:.24em; text-transform:uppercase; white-space:nowrap; opacity:0; transform:translateX(-6px); transition:opacity .6s ease-out,transform .7s cubic-bezier(.22,.61,.36,1); pointer-events:none; }
+.sec:hover .sec-en{ opacity:.7; transform:none; }
+@media (hover:none){
+  .sec-en{ display:block; margin:6px 0 0; opacity:.55; transform:none; transition:none; white-space:normal; }
+}
+@media (prefers-reduced-motion:reduce){ .sec-en{ transition:none; transform:none; } }
 
 /* ---------- 共用：印章、貼紙、螢光筆 ---------- */
 .stamp{

@@ -18,6 +18,7 @@ import contact from '../data/contact.json';
 import { ICONS, iconKey } from '../lib/social-icons.js';
 import { VIEWBOX, ORDER, PATHS, CENTS, LABEL_OFFSET, shortName } from '../lib/taiwan-map.js';
 import music from '../data/music.json';
+const EN = site.headingsEn || {};
 const { hero, about, footer, brandZh, brandEn } = site;
 
 /* 首屏：名字（後台「姓名」，空白時退回品牌中文） */
@@ -131,7 +132,7 @@ const WantTag = show('contact') ? 'a' : 'div';
   {show('projects') && (
   <section id="projects">
     <div class="wrap">
-      <h2 class="sec reveal">精選專案</h2>
+      <h2 class="sec reveal">精選專案{EN.projects && <span class="sec-en" lang="en" aria-hidden="true">{EN.projects}</span>}</h2>
       {projects.map((p, i) => {
         const vid = youtubeId(p.video || (String(p.image || '').includes('youtu') ? p.image : ''));
         return (
@@ -196,7 +197,7 @@ const WantTag = show('contact') ? 'a' : 'div';
   {show('capabilities') && (
   <section id="capabilities">
     <div class="wrap">
-      <h2 class="sec reveal">我能解決的問題</h2>
+      <h2 class="sec reveal">我能解決的問題{EN.capabilities && <span class="sec-en" lang="en" aria-hidden="true">{EN.capabilities}</span>}</h2>
       <div class="caps">
         {capabilities.map((c) => (
           <article class="cap reveal">
@@ -214,7 +215,7 @@ const WantTag = show('contact') ? 'a' : 'div';
   {show('experience') && (
   <section id="experience">
     <div class="wrap">
-      <h2 class="sec reveal">工作經歷</h2>
+      <h2 class="sec reveal">工作經歷{EN.experience && <span class="sec-en" lang="en" aria-hidden="true">{EN.experience}</span>}</h2>
       <ol class="route">
         {experience.map((e) => (
           <li class="stop reveal">
@@ -243,7 +244,7 @@ const WantTag = show('contact') ? 'a' : 'div';
         </p>
       </aside>
       <div class="prose">
-        <h2 class="sec reveal">關於</h2>
+        <h2 class="sec reveal">關於{EN.about && <span class="sec-en" lang="en" aria-hidden="true">{EN.about}</span>}</h2>
         <div class="lede" set:html={richText(about.lede)}></div>
         <div class="prose-body" set:html={richText(hero.lede)}></div>
         <div class="prose-body" set:html={richText(about.para2)}></div>
@@ -256,7 +257,7 @@ const WantTag = show('contact') ? 'a' : 'div';
   {show('skills') && (
   <section id="skills">
     <div class="wrap">
-      <h2 class="sec reveal">技能與工具</h2>
+      <h2 class="sec reveal">技能與工具{EN.skills && <span class="sec-en" lang="en" aria-hidden="true">{EN.skills}</span>}</h2>
       <div class="skills">
         {skills.groups.map((g) => (
           <div class="skill reveal"><h3>{g.heading}</h3><p>{g.body}</p></div>
@@ -286,7 +287,7 @@ const WantTag = show('contact') ? 'a' : 'div';
   {show('more') && (
   <section id="more">
     <div class="wrap">
-      <h2 class="sec reveal">更多經歷</h2>
+      <h2 class="sec reveal">更多經歷{EN.more && <span class="sec-en" lang="en" aria-hidden="true">{EN.more}</span>}</h2>
       <div class="more-grid">
         {more.map((m) => (
           <article class="mx reveal">
@@ -314,7 +315,7 @@ const WantTag = show('contact') ? 'a' : 'div';
   {show('education') && (
   <section id="education">
     <div class="wrap">
-      <h2 class="sec reveal">教育與培訓</h2>
+      <h2 class="sec reveal">教育與培訓{EN.education && <span class="sec-en" lang="en" aria-hidden="true">{EN.education}</span>}</h2>
       {education.map((ed) => (
         <div class="edu-row reveal">
           <div class="yr">{ed.year}</div>
@@ -367,7 +368,7 @@ const WantTag = show('contact') ? 'a' : 'div';
   {show('contact') && (
   <section id="contact">
     <div class="wrap">
-      <h2 class="sec reveal">聯絡</h2>
+      <h2 class="sec reveal">聯絡{EN.contact && <span class="sec-en" lang="en" aria-hidden="true">{EN.contact}</span>}</h2>
       <p class="contact-lede" id="callme" set:html={displayHtml(contact.lede)}></p>
       <p class="contact-sub">{contact.sub}</p>
       {job && (
