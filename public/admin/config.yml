@@ -16,6 +16,27 @@ collections:
     editor:
       preview: false
     files:
+      # ---------- 區塊顯示（勾選＝隱藏）----------
+      - name: "sections"
+        label: "區塊顯示（勾選＝隱藏）"
+        file: "src/data/sections.json"
+        fields:
+          - label: "要隱藏的區塊"
+            name: "hide"
+            widget: "object"
+            collapsed: false
+            hint: "勾選的區塊不會出現在網站上，導覽列連結與首屏指向它的按鈕也會一起收起。內容不會被刪除，取消勾選就恢復。首屏與頁尾固定顯示。"
+            fields:
+              - { label: "隱藏「精選專案」", name: "projects", widget: "boolean", default: false, required: false, hint: "首屏「查看精選專案」按鈕會一起收起。" }
+              - { label: "隱藏「我能解決的問題」", name: "capabilities", widget: "boolean", default: false, required: false }
+              - { label: "隱藏「工作經歷」", name: "experience", widget: "boolean", default: false, required: false, hint: "首屏「現職」一行仍會照常顯示。" }
+              - { label: "隱藏「關於」", name: "about", widget: "boolean", default: false, required: false }
+              - { label: "隱藏「技能與工具」", name: "skills", widget: "boolean", default: false, required: false }
+              - { label: "隱藏「更多經歷」", name: "more", widget: "boolean", default: false, required: false }
+              - { label: "隱藏「教育與培訓」", name: "education", widget: "boolean", default: false, required: false }
+              - { label: "隱藏「最近在聽」", name: "listening", widget: "boolean", default: false, required: false }
+              - { label: "隱藏「聯絡」", name: "contact", widget: "boolean", default: false, required: false, hint: "⚠️ 聯絡區是雇主找到你的主要出口，不建議隱藏。隱藏時首屏「馬上發信」按鈕會收起，「期待」小卡改為不可點。" }
+
       # ---------- 首頁與基本 ----------
       - name: "site"
         label: "首頁・關於・頁尾・SEO"
