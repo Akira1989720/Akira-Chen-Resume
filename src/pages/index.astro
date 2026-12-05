@@ -19,6 +19,7 @@ import { ICONS, iconKey } from '../lib/social-icons.js';
 import { VIEWBOX, ORDER, PATHS, CENTS, LABEL_OFFSET, shortName } from '../lib/taiwan-map.js';
 import music from '../data/music.json';
 const EN = site.headingsEn || {};
+const NAV_EN = site.navEn || {};
 const { hero, about, footer, brandZh, brandEn } = site;
 
 /* 首屏：名字（後台「姓名」，空白時退回品牌中文） */
@@ -62,7 +63,7 @@ const WantTag = show('contact') ? 'a' : 'div';
     <a class="brand" href="#hero" aria-label={`${heroName} 首頁`}>{brandZh}<span class="en">{brandEn}</span></a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">選單 ＋</button>
     <nav class="nav-links" id="navLinks" aria-label="主要導覽">
-      {NAV.map(([id, label]) => <a class="navlink" href={`#${id}`}>{label}</a>)}
+      {NAV.map(([id, label]) => <a class="navlink" href={`#${id}`}>{label}{NAV_EN[id] && <span class="nav-en" lang="en" aria-hidden="true">{NAV_EN[id]}</span>}</a>)}
     </nav>
   </div>
 </header>

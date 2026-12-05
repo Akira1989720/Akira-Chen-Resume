@@ -65,5 +65,13 @@
     "more": "More Experience",
     "education": "Education & Training",
     "contact": "Contact"
+  },
+  "navEn": {
+    "projects": "Projects",
+    "capabilities": "Capabilities",
+    "experience": "Experience",
+    "about": "About",
+    "skills": "Skills",
+    "contact": "Contact"
   }
 }

@@ -95,6 +95,19 @@ collections:
               - { label: "更多經歷", name: "more", widget: "string", required: false }
               - { label: "教育與培訓", name: "education", widget: "string", required: false }
               - { label: "聯絡", name: "contact", widget: "string", required: false }
+          - label: "導覽列英文（滑鼠移到上方選單時顯示，手機選單常駐）"
+            name: "navEn"
+            widget: "object"
+            required: false
+            collapsed: true
+            hint: "建議用一個字的短英文，留空就不顯示。"
+            fields:
+              - { label: "專案", name: "projects", widget: "string", required: false }
+              - { label: "能力", name: "capabilities", widget: "string", required: false }
+              - { label: "經歷", name: "experience", widget: "string", required: false }
+              - { label: "關於", name: "about", widget: "string", required: false }
+              - { label: "技能", name: "skills", widget: "string", required: false }
+              - { label: "聯絡", name: "contact", widget: "string", required: false }
 
       # ---------- 最近在聽 ----------
       - name: "music"
