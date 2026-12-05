@@ -55,5 +55,23 @@
     "motto": "Be the change you want to see in the world.",
     "copyright": "© Copyright 2026 akira1989720",
     "note": "※ 本站內容以個人職涯經歷為主，專案內容依單位保密規範呈現"
+  },
+  "headingsEn": {
+    "projects": "Selected Projects",
+    "capabilities": "What I Can Solve",
+    "experience": "Experience",
+    "about": "About",
+    "skills": "Skills & Tools",
+    "more": "More Experience",
+    "education": "Education & Training",
+    "contact": "Contact"
+  },
+  "navEn": {
+    "projects": "Projects",
+    "capabilities": "Capabilities",
+    "experience": "Experience",
+    "about": "About",
+    "skills": "Skills",
+    "contact": "Contact"
   }
 }

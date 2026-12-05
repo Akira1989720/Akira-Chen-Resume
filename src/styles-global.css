@@ -58,6 +58,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{ outline:3px solid va
 h1,h2,h3{ font-family:var(--font-display); font-weight:900; line-height:1.3; }
 section{ padding-block:calc(var(--gap) * .6); }
 .sec{ font-size:clamp(26px,3.6vw,36px); margin:0 0 24px; }
+/* 大標英文：電腦滑過時在旁邊淡入；觸控裝置沒有滑過，改成標題下方常駐小字 */
+.sec-en{ display:inline-block; margin-left:.9em; vertical-align:.32em; font-family:var(--font-body); font-weight:700; font-size:12px; line-height:1.4; letter-spacing:.24em; text-transform:uppercase; white-space:nowrap; opacity:0; transform:translateX(-6px); transition:opacity .6s ease-out,transform .7s cubic-bezier(.22,.61,.36,1); pointer-events:none; }
+.sec:hover .sec-en{ opacity:.7; transform:none; }
+@media (hover:none){
+  .sec-en{ display:block; margin:6px 0 0; opacity:.55; transform:none; transition:none; white-space:normal; }
+}
+@media (prefers-reduced-motion:reduce){ .sec-en{ transition:none; transform:none; } }
 
 /* ---------- 共用：印章、貼紙、螢光筆 ---------- */
 .stamp{
@@ -82,6 +89,10 @@ section{ padding-block:calc(var(--gap) * .6); }
 .navlink{ font-weight:600; font-size:15px; color:var(--ink); text-decoration:none; padding:8px 12px; position:relative; }
 .navlink:hover{ background:color-mix(in srgb,var(--s) 45%,transparent); }
 .navlink[aria-current="true"]{ background:var(--s); color:var(--ons); }
+/* 導覽列英文：電腦滑過時在選單下方垂下一張小標籤；手機選單常駐在中文旁 */
+.nav-en{ position:absolute; top:100%; left:50%; margin-top:4px; transform:translate(-50%,-4px); font-family:var(--font-body); font-weight:700; font-size:10px; line-height:1; letter-spacing:.2em; text-transform:uppercase; white-space:nowrap; color:var(--ink); background:var(--g); border:1px solid var(--ink); padding:4px 6px 4px 8px; opacity:0; pointer-events:none; transition:opacity .5s ease-out,transform .6s cubic-bezier(.22,.61,.36,1); }
+.navlink:hover .nav-en,.navlink:focus-visible .nav-en{ opacity:1; transform:translate(-50%,0); }
+@media (prefers-reduced-motion:reduce){ .nav-en{ transition:none; transform:translate(-50%,0); } }
 .nav-toggle{ display:none; background:none; border:1.5px solid var(--ink); padding:6px 12px; font:inherit; font-size:14px; cursor:pointer; color:var(--ink); }
 
 /* ============================================================
@@ -460,6 +471,7 @@ footer{ background:var(--ink); color:var(--g); }
   .nav-links{ position:absolute; top:100%; left:0; right:0; flex-direction:column; gap:0; background:var(--g); border-bottom:var(--dash); padding:6px var(--pad) 14px; display:none; }
   .nav-links.open{ display:flex; }
   .navlink{ padding:12px 4px; border-bottom:1px solid var(--line); }
+  .nav-en{ position:static; display:inline-block; margin:0 0 0 12px; transform:none; opacity:.55; border:0; background:none; padding:0; vertical-align:.1em; transition:none; }
   .brand .en{ display:none; }
 }
 @media (max-width:520px){
