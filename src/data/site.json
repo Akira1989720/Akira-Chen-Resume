@@ -1,11 +1,12 @@
 {
   "seo": {
     "title": "Akira Chen｜議題溝通與專案執行企劃｜Personal resume",
-    "description": "橫跨出版、文化行銷與環境倡議的專案執行者。\n專長為議題溝通、專案管理、現場活動執行、團隊培訓、個人教練、AI協作。\n\n有著如鯊魚一樣的好奇心，如果他人不害怕誠實解惑的話，我也不害怕問很多問題。\n\n#ESG #SDGs #Training #Volunteer #Campaign #PublicSpeech ",
+    "description": "橫跨出版、文化行銷、永續策略與環境倡議的專案執行者。\n專長為專案管理、議題轉譯、策略行銷、現場活動執行、團隊培訓、個人教練、自動化流程建立、AI轉型與協作。\n\n有著如鯊魚一樣的好奇心，如果他人不害怕誠實解惑的話，我也不害怕問很多問題。\n\n#ESG #SDGs #Training #Volunteer #Campaign #PublicSpeech \n#專案管理 #議題轉譯 #地方文化 #活動企劃 #志工培訓 #環境倡議 #AI協作",
     "ogImage": "/assets/images/og-image-定稿b.png"
   },
   "brandZh": "家輝",
   "brandEn": "AKIRA CHEN",
+  "brandTag": "Personal Profile",
   "hero": {
     "heading": "世界本沒有名字\n說話的人去構築\n寫字的人去重組",
     "proof": [
@@ -73,6 +74,5 @@
     "about": "About",
     "skills": "Skills",
     "contact": "Contact"
-  },
-  "brandTag": "Personal Profile"
+  }
 }
