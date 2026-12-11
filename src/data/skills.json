@@ -27,6 +27,10 @@
     "note": "※三大 AI 訂閱中",
     "works": [
       {
+        "label": "Pixel Office ",
+        "url": "https://pixel-office.akira1989720.workers.dev/?t=clcWlISzoh7aoM25"
+      },
+      {
         "label": "台灣鐵路捷運里程查詢 - AI 協作作品",
         "url": "https://akira1989720.github.io/TW-Railway-km-calculator/"
       },
