@@ -4,18 +4,6 @@
   "email": "akira1989720@gmail.com",
   "linkedin": "https://www.linkedin.com/in/akirachen1989720",
   "linkedinLabel": "我的Linkedin",
-  "resume": "/assets/images/104-陳家輝.pdf",
-  "focus": [
-    "專案企劃",
-    "公共參與",
-    "教育培訓",
-    "內容策展",
-    "文化資產保存",
-    "文化創意產業",
-    "ESG / SDGs",
-    "地方創生",
-    "未來永續"
-  ],
   "social": [
     {
       "label": "Instagram",
@@ -47,5 +35,20 @@
       "混合"
     ],
     "showInHero": true
-  }
+  },
+  "resume": "/assets/images/104-陳家輝.pdf",
+  "focus": [
+    "專案企劃",
+    "公共參與",
+    "教育培訓",
+    "內容策展",
+    "文化資產保存",
+    "文化創意產業",
+    "ESG / SDGs",
+    "地方創生",
+    "未來永續",
+    "People & Culture",
+    "Human Right",
+    "DEI"
+  ]
 }
